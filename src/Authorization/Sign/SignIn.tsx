@@ -1,20 +1,64 @@
-import { useEffect, useState, JSX } from "react"
-import type { StateField, InputEvent } from "#src/Authorization/Sign/types"
+import {
+    useTranslation
+} from "react-i18next"
+
+import {
+    useEffect,
+    useState,
+    JSX
+} from "react"
+
+import {
+    useNavigate
+} from "react-router-dom"
+
+import type {
+    StateField,
+    InputEvent
+} from "#src/Authorization/Sign/types"
+
 import selected from "#src/Authorization/selected"
-import { useTranslation } from "react-i18next"
+
+import {
+    useHash
+} from "#src/hooks"
+
+import {
+    Input as InputBase
+} from "#src/input"
+
+import type {
+    InputProps
+} from "#src/input"
+
 
 import "#src/Authorization/Sign/style.css"
 
 
-export default function SignIn({ ok }: { ok: () => void }): JSX.Element {
-    const [userName, setUserName]: StateField = useState("")
-    const [password, setPassword]: StateField = useState("")
+function Input(props: InputProps) {
+    return (
+        <>
+            <InputBase
+                {...props}
+                className={`sign signin ${props.className ?? ""}`}
+                ns={props.ns ?? "signin"}
+            />
+        </>
+    )
+}
 
-    const { t, i18n } = useTranslation()
+export default function SignIn({ ok }: { ok: () => void }): JSX.Element {
+    const { t, i18n } = useTranslation("signin")
+    const { activeHash } = useHash()
+    const navigate = useNavigate()
+
+    useEffect(() => {
+        navigate("/signin", { replace: true })
+    }, [navigate])
 
     useEffect((): void => {
-        window.history.pushState(null, "", "/signin")
-    }, [])
+        selected.active(activeHash)
+    }, [activeHash])
 
     const handleSubmit: (InputEvent) => void
             = (event: InputEvent): void => {
@@ -25,69 +69,54 @@ export default function SignIn({ ok }: { ok: () => void }): JSX.Element {
 
     return (
         <>
-            <form className="sign signin" onSubmit={handleSubmit}>
-                <div className="sign scrolled signin">
-                    <a className="sign logo signin"
+            <form className="signin" onSubmit={handleSubmit}>
+                <div className="signin scrolled">
+                    <a className="signin logo"
                         href="/"
                         onFocus={selected.upcord}
                         onBlur={selected.unselected}
                     >
                         <img
-                            className="sign logo signin"
+                            className="signin logo"
                             src="/favicon.svg"
                         />
 
-                        <h1 className="sign logo signin">
+                        <h1 className="signin logo">
                             {t("upcord")}
                         </h1>
                     </a>
 
-                    <a className="sign login-acount signup"
+                    <a className="signin login-acount"
                         href="/signin"
                         onFocus={selected.createAcount}
                         onBlur={selected.unselected}
                     >
-                        {t("login_your_acount")}
+                        {t("login-acount")}
                     </a>
 
-                    <div className="sign signin inputs">
-                        <div className="sign signin input">
-                            <i className="bi bi-person sign icon signin"></i>
+                    <div className="signin inputs">
+                        <Input
+                            icon="bi-person"
+                            input="username"
+                            required
+                        />
 
-                            <input
-                                type="text"
-                                value={userName}
-                                className="sign signin"
-                                onChange={(event: InputEvent) => setUserName(event.target.value)}
-                                onFocus={selected.username}
-                                onBlur={selected.unselected}
-                                placeholder={t("input_user_name")}
-                                required/>
-                        </div>
-
-                        <div className="sign signin input">
-                            <i className="bi bi-key sign icon signin"></i>
-
-                            <input
-                                type="password"
-                                value={password}
-                                className="sign signin"
-                                onChange={(event: InputEvent) => setPassword(event.target.value)}
-                                onFocus={selected.password}
-                                onBlur={selected.unselected}
-                                placeholder={t("input_password")}
-                                required/>
-                        </div>
+                        <Input
+                            icon="bi-key"
+                            input="password"
+                            type="password"
+                            required
+                        />
                     </div>
                 </div>
 
                 <button
-                    className="sign confirm signin"
+                    className="signin confirm"
                     type="submit"
                     onFocus={selected.confirm}
                     onBlur={selected.unselected}
                 >
-                    <i className="bi bi-person-check-fill sign confirm signin"></i>
+                    <i className="signin bi bi-person-check-fill confirm"></i>
                     {t("confirm")}
                 </button>
             </form>

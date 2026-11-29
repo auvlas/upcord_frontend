@@ -25,7 +25,7 @@ function Authorization({ isTouch, sign, ok }: {
     const signin: () => void = (): void => setForm((): SignForm => SignIn)
     const signup: () => void = (): void => setForm((): SignForm => SignUp)
 
-    const { t, i18n } = useTranslation()
+    const { t, i18n } = useTranslation("authorization")
 
     useEffect((): void => {
         document.body.className = "authorization"

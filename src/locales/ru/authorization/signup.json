@@ -1,0 +1,15 @@
+{
+    "upcord": "upcord",
+    "create-acount": "Создайте свой акаунт",
+    "input-visible-name": "Введите псевдоним",
+    "input-username": "Введите имя пользлователя",
+    "input-password": "Введите пароль",
+    "input-confirm-password": "Подтвердите пароль",
+    "addition-option": "Дополнительные параметры",
+    "input-first-name": "Введите имя",
+    "input-second-name": "Введите фамилию",
+    "input-father-name": "Введите отчество",
+    "input-email": "Введите почту",
+    "input-phone": "Введите телефон",
+    "confirm": "Подтвердить"
+}

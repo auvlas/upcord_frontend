@@ -1,4 +1,4 @@
-form.sign {
+form:is(.signin, .signup) {
     display: flex;
     gap: 10px;
     text-align: left;
@@ -14,15 +14,15 @@ form.sign {
     -webkit-backdrop-filter: blur(10px);
 }
 
-form.sign {
+form.signin {
     background-color: #242a54aa;
 }
 
-form.sign {
+form.signup {
     background-color: #432e59aa;
 }
 
-div.sign.scrolled {
+div.scrolled:is(.signin, .signup) {
     display: flex;
     flex-direction: column;
     gap: 10px;
@@ -32,8 +32,8 @@ div.sign.scrolled {
     min-height: 0;
 }
 
-a.sign.login-acount,
-a.sign.create-acount {
+a.signin.login-acount,
+a.signup.create-acount {
     text-decoration: none;
     justify-content: center;
     display: flex;
@@ -44,16 +44,16 @@ a.sign.create-acount {
     align-items: center;
 }
 
-a.sign.login-acount::before,
-a.sign.login-acount::after,
-a.sign.create-acount::before,
-a.sign.create-acount::after {
-  content: "";
-  flex: 1;
-  border-bottom: 1px solid #ddbbff;
+a.signin.login-acount::before,
+a.signin.login-acount::after,
+a.signup.create-acount::before,
+a.signup.create-acount::after {
+    content: "";
+    flex: 1;
+    border-bottom: 1px solid #ddbbff;
 }
 
-a.sign.logo {
+a.logo:is(.signin, .signup) {
     align-self: center;
     text-decoration: none;
     justify-content: center;
@@ -62,27 +62,27 @@ a.sign.logo {
     cursor: pointer;
 }
 
-img.sign.logo {
+img.logo:is(.signin, .signup) {
     height: 45px;
 }
 
-img.sign.logo.signup::-moz-selection {
+img.signup.logo::-moz-selection {
     background-color: #f8eb3844;
 }
 
-img.sign.logo.signup::selection {
+img.signup.logo::selection {
     background-color: #f8eb3844;
 }
 
-img.sign.logo.signin::-moz-selection {
+img.signin.logo::-moz-selection {
     background-color: #38bdf844;
 }
 
-img.sign.logo.signin::selection {
+img.signin.logo::selection {
     background-color: #38bdf844;
 }
 
-h1.sign.logo {
+h1.logo:is(.signin, .signup) {
     margin: 0px;
     font-size: 45px;
     letter-spacing: -2px;
@@ -90,7 +90,7 @@ h1.sign.logo {
     white-space: nowrap;
 }
 
-h1.sign.logo.signup {
+h1.signup.logo {
     background: linear-gradient(
         135deg,
         #8c00ff,
@@ -105,7 +105,7 @@ h1.sign.logo.signup {
     color: transparent;
 }
 
-h1.sign.logo.signin {
+h1.signin.logo {
     background: linear-gradient(
         135deg,
         #a855f7,
@@ -118,53 +118,32 @@ h1.sign.logo.signin {
     color: transparent;
 }
 
-label.sign {
-    justify-self: start;
-    font-size: 20px;
-    margin-left: 10px;
-}
-
-label.sign.signup {
-    color: #ffe8bb;
-}
-
-label.sign.signin {
-    color: #ddbbff;
-}
-
-span.sign.required {
-    margin-right: 8px;
-    color: #f5756c;
-}
-
-span.sign.required::-moz-selection {
-    background-color: #00000000;
-    color: #eb4034;
-}
-
-span.sign.required::selection {
-    background-color: #00000000;
-    color: #eb4034;
-}
-
-div.sign.signin.inputs,
-div.sign.signup.inputs {
+div.signup.inputs-addition-option,
+div.inputs:is(.signin, .signup) {
     display: flex;
     flex-direction: column;
-    padding: 0px 3px;
     gap: 10px;
+    box-sizing: border-box;
+}
+
+div.signup.inputs-addition-option {
+    padding: 0px 20px;
+    display: none;
+}
+
+div.inputs:is(.signin, .signup) {
+    padding: 0px 10px;
     overflow-y: auto;
 }
 
-div.sign.signin.input,
-div.sign.signup.input {
+button.signup#addition-option,
+div.input:is(.signin, .signup) {
     display: flex;
     position: relative;
     align-items: center;
 }
 
-i.sign.signup.icon,
-i.sign.signin.icon {
+i.icon:is(.signin, .signup) {
     position: absolute;
     left: 12px;
     justify-self: center;
@@ -173,29 +152,25 @@ i.sign.signin.icon {
     z-index: 1;
 }
 
-input.sign {
+button.signup#addition-option,
+input:is(.signin, .signup) {
     display: flex;
     box-sizing: border-box;
     padding: 4px 10px 4px 40px;
     font-size: 15px;
     border: 0px;
     border-radius: 8px;
-    color: white;
+    background-color: #aaaaaa44;
+    color: #ddbbff;
     outline: none;
     line-height: 1;
     flex-grow: 1;
-    color: white;
     min-width: 0px;
     width: 100%;
+    height: 28px;
 }
 
-input.sign.signin,
-input.sign.signup {
-    background-color: #aaaaaa44;
-    color: white;
-}
-
-button.sign.confirm {
+button.confirm:is(.signin, .signup) {
     color: white;
     border: none;
     border-radius: 12px;
@@ -204,11 +179,19 @@ button.sign.confirm {
     text-align: center;
     line-height: 1;
     font-size: 20px;
-    color: white;
     align-items: center;
 }
 
-button.sign.confirm.signup {
+button.signin.confirm {
+    background: linear-gradient(
+        135deg,
+        #a855f7,
+        #6366f1,
+        #38bdf8
+    );
+}
+
+button.signup.confirm {
     background: linear-gradient(
         135deg,
         #8c00ff,
@@ -219,58 +202,43 @@ button.sign.confirm.signup {
     );
 }
 
-button.sign.confirm.signin {
-    background: linear-gradient(
-        135deg,
-        #a855f7,
-        #6366f1,
-        #38bdf8
-    );
-}
-
-i.sign.confirm.signin,
-i.sign.confirm.signup {
+i.confirm:is(.signin, .signup) {
     margin-right: 12px;
 }
 
-h1.sign.logo.signup::-moz-selection,
-label.sign.signup::-moz-selection,
-input.sign.signup::-moz-selection,
-a.sign.create-acount::-moz-selection,
-button.sign.confirm.signup::-moz-selection {
+h1.signup.logo::-moz-selection,
+input.signup::-moz-selection,
+a.create-acount:is(.signin, .signup)::-moz-selection,
+button.signup:is(.confirm, #addition-option)::-moz-selection {
     background-color: #00000000;
     color: #f8eb38;
 }
 
-h1.sign.logo.signin::-moz-selection,
-label.sign.signin::-moz-selection,
-input.sign.signin::-moz-selection,
-a.sign.login-acount::-moz-selection,
-button.sign.confirm.signin::-moz-selection {
+h1.signin.logo::-moz-selection,
+input.signin::-moz-selection,
+a.login-acount:is(.signin, .signup)::-moz-selection,
+button.signin:is(.confirm, #addition-option)::-moz-selection {
     background-color: #00000000;
     color: #38bdf8;
 }
 
-h1.sign.logo.signup::selection,
-label.sign.signup::selection,
-input.sign.signup::selection,
-a.sign.create-acount::selection,
-button.sign.confirm.signup::selection {
+h1.signup.logo::selection,
+input.signup::selection,
+a.create-acount:is(.signin, .signup)::selection,
+button.signup:is(.confirm, #addition-option)::selection {
     background-color: #00000000;
     color: #f8eb38;
 }
 
-h1.sign.logo.signin::selection,
-label.sign.signin::selection,
-input.sign.signin::selection,
-a.sign.login-acount::selection,
-button.sign.confirm.signin::selection {
+h1.signin.logo::selection,
+input.signin::selection,
+a.login-acount:is(.signin, .signup)::selection,
+button.signin:is(.confirm, #addition-option)::selection {
     background-color: #00000000;
     color: #38bdf8;
 }
 
-input.sign.signin::placeholder,
-input.sign.signup::placeholder {
+input:is(.signin, .signup)::placeholder {
     opacity: 1;
     color: #ddbbff;
 }

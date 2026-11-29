@@ -1,89 +1,27 @@
-function unselected() {
-    window.history.replaceState(
-            null, "", window.location.pathname)
+function active(activeHash: string) {
+    if (activeHash) {
+        const activeElement = document.getElementById(activeHash)
+
+        activeElement?.focus()
+    }
+}
+
+function unselected(): void {
+    location.hash = ""
 }
 
 function selected(selectItem: string): void {
-    window.history.replaceState(
-            null, "", window.location.pathname + selectItem)
+    location.hash = selectItem
 }
 
-function upcord(): void {
-    selected("#upcord")
-}
-
-function createAcount(): void {
-    selected("#create_acount")
-}
-
-function visiblename(): void {
-    selected("#visiblename")
-}
-
-function username(): void {
-    selected("#username")
-}
-
-function password(): void {
-    selected("#password")
-}
-
-function confirmPassword(): void {
-    selected("#confirm_password")
-}
-
-function firstname(): void {
-    selected("#firstname")
-}
-
-function secondname(): void {
-    selected("#secondname")
-}
-
-function fathername(): void {
-    selected("#fathername")
-}
-
-function email(): void {
-    selected("#email")
-}
-
-function phone(): void {
-    selected("#phone")
-}
-
-function confirm(): void {
-    selected("#confirm")
-}
-
-function language(): void {
-    selected("#language")
-}
-
-function signin(): void {
-    selected("#signin")
-}
-
-function signup(): void {
-    selected("#signup")
+export {
+    active,
+    unselected,
+    selected,
 }
 
 export default {
+    active,
     unselected,
     selected,
-    upcord,
-    createAcount,
-    visiblename,
-    username,
-    password,
-    confirmPassword,
-    firstname,
-    secondname,
-    fathername,
-    email,
-    phone,
-    confirm,
-    language,
-    signin,
-    signup
 }

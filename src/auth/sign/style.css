@@ -32,8 +32,7 @@ div.scrolled:is(.signin, .signup) {
     min-height: 0;
 }
 
-a.signin.login-acount,
-a.signup.create-acount {
+a.greeting:is(.signin, .signup) {
     text-decoration: none;
     justify-content: center;
     display: flex;
@@ -44,10 +43,8 @@ a.signup.create-acount {
     align-items: center;
 }
 
-a.signin.login-acount::before,
-a.signin.login-acount::after,
-a.signup.create-acount::before,
-a.signup.create-acount::after {
+a.greeting:is(.signin, .signup)::before,
+a.greeting:is(.signin, .signup)::after {
     content: "";
     flex: 1;
     border-bottom: 1px solid #ddbbff;
@@ -128,7 +125,6 @@ div.inputs:is(.signin, .signup) {
 
 div.signup.inputs-addition-option {
     padding: 0px 20px;
-    display: none;
 }
 
 div.inputs:is(.signin, .signup) {
@@ -204,11 +200,13 @@ button.signup.confirm {
 
 i.confirm:is(.signin, .signup) {
     margin-right: 12px;
+    position: static;
+    color: white;
 }
 
 h1.signup.logo::-moz-selection,
 input.signup::-moz-selection,
-a.create-acount:is(.signin, .signup)::-moz-selection,
+a.signup.greeting::-moz-selection,
 button.signup:is(.confirm, #addition-option)::-moz-selection {
     background-color: #00000000;
     color: #f8eb38;
@@ -216,7 +214,7 @@ button.signup:is(.confirm, #addition-option)::-moz-selection {
 
 h1.signin.logo::-moz-selection,
 input.signin::-moz-selection,
-a.login-acount:is(.signin, .signup)::-moz-selection,
+a.signin.greeting::-moz-selection,
 button.signin:is(.confirm, #addition-option)::-moz-selection {
     background-color: #00000000;
     color: #38bdf8;
@@ -224,7 +222,7 @@ button.signin:is(.confirm, #addition-option)::-moz-selection {
 
 h1.signup.logo::selection,
 input.signup::selection,
-a.create-acount:is(.signin, .signup)::selection,
+a.signup.greeting::selection,
 button.signup:is(.confirm, #addition-option)::selection {
     background-color: #00000000;
     color: #f8eb38;
@@ -232,7 +230,7 @@ button.signup:is(.confirm, #addition-option)::selection {
 
 h1.signin.logo::selection,
 input.signin::selection,
-a.login-acount:is(.signin, .signup)::selection,
+a.signin.greeting::selection,
 button.signin:is(.confirm, #addition-option)::selection {
     background-color: #00000000;
     color: #38bdf8;

@@ -1,6 +1,6 @@
 {
-    "upcord": "upcord",
-    "create-acount": "Create your acount",
+    "logo": "upcord",
+    "greeting": "Create your acount",
     "input-visible-name": "Input visible name",
     "input-username": "Input user name",
     "input-password": "Input password",
@@ -11,5 +11,5 @@
     "input-father-name": "Input father name",
     "input-email": "Input email",
     "input-phone": "Input phone",
-    "confirm": "Confirm"
+    "submit": "Confirm"
 }

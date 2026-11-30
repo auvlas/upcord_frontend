@@ -6,6 +6,7 @@ import OptionPanel from "#src/Messenger/OptionPanel"
 import SenderPanel from "#src/Messenger/SenderPanel"
 import { useTouchScreen } from "#src/hooks"
 
+
 import "#src/Messenger/style.css"
 
 
@@ -13,9 +14,14 @@ function Messenger() {
     const isTouch: boolean = useTouchScreen()
 
     useEffect((): void => {
-        document.body.className = "messenger "
-                + (isTouch ? "mobile" : "desktop")
-    })
+        document.body.className = ""
+        const modeClass = isTouch ? 'mobile' : 'desktop'
+        document.body.classList.add('messenger', modeClass)
+
+        return () => {
+            document.body.classList.remove('messenger', 'mobile', 'desktop')
+        }
+    }, [])
 
     return (
         <>

@@ -1,7 +1,7 @@
 {
-    "upcord": "upcord",
-    "login-acount": "Войди в свой акаунт",
+    "logo": "upcord",
+    "greeting": "Войди в свой акаунт",
     "input-username": "Введите имя пользлователя",
     "input-password": "Введите пароль",
-    "confirm": "Подтвердить"
+    "submit": "Подтвердить"
 }

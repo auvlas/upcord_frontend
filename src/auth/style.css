@@ -128,9 +128,9 @@ i.authorization.language.icon,
 i.authorization.icon.signin,
 i.authorization.icon.signup {
     position: absolute;
+    color: white;
     left: 12px;
     font-size: 20px;
-    color: white;
 }
 
 @media (max-height: 500px) {

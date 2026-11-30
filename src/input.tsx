@@ -1,6 +1,6 @@
 import { HTMLInputTypeAttribute } from "react"
 import { useTranslation } from "react-i18next"
-import selected from "#src/Authorization/selected"
+import selected from "#src/selected"
 
 type InputProps = {
     icon:       string,

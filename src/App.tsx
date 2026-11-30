@@ -1,11 +1,23 @@
-import { useState, useEffect } from "react"
-import { useTouchScreen } from "#src/hooks"
+import {
+    useState,
+    useEffect
+} from "react"
+
+import {
+    useTouchScreen
+} from "#src/hooks"
+
 import Cookies from "js-cookie"
+
 import Messenger from "#src/Messenger/Messenger"
-import Authorization from "#src/Authorization/Authorization"
-import SignIn from "#src/Authorization/Sign/SignIn.tsx"
-import SignUp from "#src/Authorization/Sign/SignUp.tsx"
-import type SignForm from "#src/Authorization/types"
+
+import Authorization from "#auth/Authorization"
+
+import SignIn from "#signin/SignIn"
+
+import SignUp from "#signup/SignUp"
+
+import type SignForm from "#auth/types"
 
 
 function App() {
@@ -16,15 +28,9 @@ function App() {
         const token: string = Cookies.get("jwt_token")
 
         if (token) {
-            document.body.className = ""
             setIsAuthenticated(true)
         } else {
-            document.body.className = "authorization"
             setIsAuthenticated(false)
-        }
-        
-        return () => {
-            document.body.className = ""
         }
     }, [isAuthenticated])
 
@@ -49,8 +55,8 @@ function App() {
             <>
                 <Authorization isTouch = {isTouch} sign = {sign} ok = { () => { 
                     Cookies.set("jwt_token", "fhhcvbaskxd")
-                    setIsAuthenticated(true)
-		}} />
+                    setIsAuthenticated(true) }}
+                />
             </>
         )
     
@@ -58,7 +64,7 @@ function App() {
 
     return (
         <>
-            <Messenger />
+            <Messenger/>
         </>
     )
 }

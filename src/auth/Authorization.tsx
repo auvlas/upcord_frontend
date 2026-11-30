@@ -1,19 +1,29 @@
 import {
-    Dispatch, SetStateAction, useState,
-    useEffect, JSX
+    Dispatch,
+    SetStateAction,
+    useState,
+    useEffect,
+    JSX
 } from "react"
-import SignIn from "#src/Authorization/Sign/SignIn"
-import SignUp from "#src/Authorization/Sign/SignUp"
+
+import SignIn from "#signin/SignIn"
+
+import SignUp from "#signup/SignUp"
+
 import type {
-    SignForm, StateSingForm
+    SignForm,
+    StateSingForm
 } from "#src/Authorization/types"
-import selected from "#src/Authorization/selected"
-import { useTranslation } from "react-i18next"
 
-import "#src/Authorization/style.css"
+import selected from "#src/selected"
+
+import {
+    useTranslation
+} from "react-i18next"
 
 
-export default Authorization
+import "#auth/style.css"
+
 
 function Authorization({ isTouch, sign, ok }: {
     isTouch: boolean,
@@ -71,3 +81,5 @@ function Authorization({ isTouch, sign, ok }: {
         </>
     )
 }
+
+export default Authorization

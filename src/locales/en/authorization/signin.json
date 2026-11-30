@@ -1,7 +1,7 @@
 {
-    "upcord": "upcord",
-    "login-acount": "Login your acount",
+    "logo": "upcord",
+    "greeting": "Login your acount",
     "input-username": "Input user name",
     "input-password": "Input password",
-    "confirm": "Confirm"
+    "submit": "Confirm"
 }

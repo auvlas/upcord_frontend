@@ -30,9 +30,13 @@
         "vite": "^8.3.0"
     },
     "imports": {
+        "#public/*": "./public/*",
+        "#src/*": "./src/*",
         "#locales/*": "./src/locales/*",
         "#assets/*": "./src/assets/*",
-        "#public/*": "./public/*",
-        "#src/*": "./src/*"
+        "#auth/*": "./src/auth/*",
+        "#sign/*": "./src/auth/sign/*",
+        "#signup/*": "./src/auth/sign/up/*",
+        "#signin/*": "./src/auth/sign/in/*"
     }
 }

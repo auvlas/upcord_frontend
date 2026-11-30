@@ -2,12 +2,12 @@ import { useTranslation } from "react-i18next"
 
 
 function SenderPanel() {
-    const { t, i18n } = useTranslation()
+    const { t, i18n } = useTranslation("sender")
 
     return (
         <>
             <div className="panel sender">
-                <textarea placeholder={t("placeholder_input")} className="sender"/>
+                <textarea placeholder={t("greeting")} className="sender"/>
                 <div className="sender buttons first">
                     <button className="sender add">
                         <i className="bi bi-file-earmark-plus sender icon"/>

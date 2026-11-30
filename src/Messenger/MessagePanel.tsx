@@ -2,7 +2,7 @@ import { useTranslation } from "react-i18next"
 
 
 function MessagePanel() {
-    const { t, i18n } = useTranslation()
+    const { t, i18n } = useTranslation("message")
 
     return (
         <>
@@ -10,7 +10,7 @@ function MessagePanel() {
                 <div className="header message">
                     <button className="header message">
                         <i className="bi bi-layers icon header message"/>
-                        {t("chat_name")}
+                        {t("chat-name")}
                     </button>
                 </div>
             </div>

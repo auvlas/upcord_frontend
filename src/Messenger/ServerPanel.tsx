@@ -6,7 +6,7 @@ import { useTouchScreen } from "#src/hooks"
 
 
 function ServerPanel() {
-    const { t, i18n } = useTranslation()
+    const { t, i18n } = useTranslation("server")
     const isTouch: boolean = useTouchScreen()
 
     return (

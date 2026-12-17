@@ -18,7 +18,8 @@
         "react": "^19.2.8",
         "react-dom": "^19.2.8",
         "react-i18next": "^18.0.1",
-        "react-router-dom": "^7.18.7"
+        "react-router-dom": "^7.18.7",
+        "vite-plugin-mkcert": "^2.1.0"
     },
     "devDependencies": {
         "@types/js-cookie": "^3.0.6",

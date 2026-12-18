@@ -22,7 +22,7 @@ import "#src/main.css"
 
 Cookies.remove("jwt_token")
 
-createRoot(document.body!).render(
+createRoot(document.getElementById("root")!).render(
     <BrowserRouter>
         <App />
     </BrowserRouter>

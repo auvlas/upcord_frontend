@@ -20,26 +20,18 @@ function Logo({
     className?: string
 }): JSX.Element {
     return (
-        <>
-            <a
-                id="logo"
-                className={`logo ${className}`}
-                href={href}
-                onFocus={(): void => selected("#logo")}
-                onBlur={selected.unselected}
-            >
-                <img
-                    className={`logo ${className}`}
-                    src={src}
-                />
+        <a
+            id="logo"
+            href={href}
+        >
+            <img
+                src={src}
+            />
 
-                <h1
-                    className={`logo ${className}`}
-                >
-                    {children}
-                </h1>
-            </a>
-        </>
+            <h1>
+                {children}
+            </h1>
+        </a>
     )
 }
 

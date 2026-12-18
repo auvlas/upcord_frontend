@@ -1,4 +1,6 @@
-html, body {
+html, body, div#root {
     margin: 0px;
     padding: 0px;
+    width: 100dvw;
+    height: 100dvh;
 }

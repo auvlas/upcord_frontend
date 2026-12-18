@@ -37,8 +37,12 @@
         "#locales/*": "./src/locales/*",
         "#assets/*": "./src/assets/*",
         "#auth/*": "./src/auth/*",
+        "#auth": "./src/auth/Auth.tsx",
         "#sign/*": "./src/auth/sign/*",
+        "#sign": "./src/auth/sign/Sign.tsx",
         "#signup/*": "./src/auth/sign/up/*",
-        "#signin/*": "./src/auth/sign/in/*"
+        "#signin/*": "./src/auth/sign/in/*",
+        "#signin": "./src/auth/sign/in/SignIn.tsx",
+        "#signup": "./src/auth/sign/up/SignUp.tsx"
     }
 }

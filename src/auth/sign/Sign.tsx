@@ -30,21 +30,17 @@ import "#sign/style.css"
 
 
 function Sign({
-    ok,
     ns = "",
     src = "/favicon.ico",
     icon = "",
     href = "/",
     children = null,
-    className = ""
 }: {
-    ok: () => void,
     ns?: string,
     src?: string,
     icon?: string,
     href?: string,
     children?: ReactNode,
-    className?: string
 }): JSX.Element {
     const { t, i18n } = useTranslation(ns)
     const { activeHash } = useHash()
@@ -58,41 +54,32 @@ function Sign({
         active(activeHash)
     }, [activeHash])
 
-    const handleSubmit: (InputEvent) => void
-            = (event: InputEvent): void => {
-        event.preventDefault()
-        
-        ok()
-    }
-
     return (
         <>
-            <form className={className} onSubmit={handleSubmit}>
-                <div className={`scrolled ${className}`}>
-                    <Logo
-                        className={className}
-                        src={src}
-                    >
-                        {t("logo")}
-                    </Logo>
-
-                    <Greeting
-                        className={className}
-                        href={href}
-                    >
-                        {t("greeting")}
-                    </Greeting>
-
-                    {children}
-                </div>
-
-                <Confirm
-                    icon={icon}
-                    className={className}
+            <div
+                id="scrolled"
+            >
+                <Logo
+                    id="logo"
+                    src={src}
                 >
-                    {t("submit")}
-                </Confirm>
-            </form>
+                    {t("logo")}
+                </Logo>
+
+                <Greeting
+                    href={href}
+                >
+                    {t("greeting")}
+                </Greeting>
+
+                {children}
+            </div>
+
+            <Confirm
+                icon={icon}
+            >
+                {t("submit")}
+            </Confirm>
         </>
     )
 }

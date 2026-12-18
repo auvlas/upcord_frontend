@@ -1,4 +1,4 @@
-body.authorization {
+#auth {
     display: flex;
     flex-direction: column;
     background-color: black;
@@ -18,8 +18,8 @@ body.authorization {
     overflow-y: hidden;
 }
 
-div.authorization.head,
-div.authorization.head-sign {
+#auth #signin-auth,
+#auth #signup-auth {
     position: relative;
     display: flex;
     align-items: ;
@@ -27,25 +27,24 @@ div.authorization.head-sign {
     gap: 10px;
     top: 0px;
     justify-content: safe flex-end;
-}
-
-div.authorization.head {
     flex-shrink: 0;
-}
-
-div.authorization.head-sign {
     overflow-x: auto;
 }
 
-div.authorization.head.desktop {
+#auth #signin-auth,
+#auth #signup-auth {
     margin-bottom: 0px;
 }
-div.authorization.head.mobile {
+
+#auth #signin-auth.mobile,
+#auth #signup-auth.mobile {
     margin-top: 0px;
     order: 1;
 }
 
-button.authorization {
+#auth #signup-btn,
+#auth #signin-btn,
+#auth #lang-btn {
     position: relative;
     line-height: 1;
     color: white;
@@ -62,25 +61,27 @@ button.authorization {
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
+    text-decoration: none;
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
+    background-color: transparent;
 }
 
-button.authorization.language {
+#auth #lang-btn {
     width: 80px;
 }
 
-button.authorization.language.signup,
-button.authorization.unactive.signin {
+#signup-auth #lang-btn,
+#signup-auth #signin-btn {
     background-color: #432e59aa;
 }
 
-button.authorization.language.signin,
-button.authorization.unactive.signup {
+#signin-auth #lang-btn,
+#signin-auth #signup-btn {
     background-color: #242a54aa;
 }
 
-button.authorization.active.signin {
+#signin-auth #signin-btn {
     background: linear-gradient(
         100deg,
         #a855f7,
@@ -89,7 +90,7 @@ button.authorization.active.signin {
     );
 }
 
-button.authorization.active.signup {
+#signup-auth #signup-btn {
     background: linear-gradient(
         100deg,
         #8c00ff,
@@ -100,33 +101,27 @@ button.authorization.active.signup {
     );
 }
 
-button.authorization.active.signin::-moz-selection,
-button.authorization.unactive.signup::-moz-selection {
+#signin-auth *::-moz-selection {
     background-color: #00000000;
     color: #38bdf8;
 }
 
-button.authorization.active.signin::selection,
-button.authorization.unactive.signup::selection {
+#signin-auth *::selection {
     background-color: #00000000;
     color: #38bdf8;
 }
 
-button.authorization.active.signup::-moz-selection,
-button.authorization.unactive.signin::-moz-selection {
+#signup-auth *::-moz-selection {
     background-color: #00000000;
     color: #f8eb38;
 }
 
-button.authorization.active.signup::selection,
-button.authorization.unactive.signin::selection {
+#signup-auth *::selection {
     background-color: #00000000;
     color: #f8eb38;
 }
 
-i.authorization.language.icon,
-i.authorization.icon.signin,
-i.authorization.icon.signup {
+i.icon {
     position: absolute;
     color: white;
     left: 12px;
@@ -147,31 +142,31 @@ i.authorization.icon.signup {
 }
 
 @media (max-height: 400px) {
-    div.scrolled:is(.signin, .signup) {
+    #auth #scrolled {
         flex-shrink: 0;
         max-height: none;
         overflow-y: hidden;
     }
 
-    form:is(.signin, .signup) {
+    #auth form {
         height: auto;
         overflow-y: auto;
     }
 }
 
 @media (max-height: 300px) {
-    form:is(.signin, .signup) {
+    #auth form {
         height: auto;
         overflow-y: hidden;
     }
 
-    body.authorization {
+    #auth {
         height: auto;
         overflow-y: auto;
     }
 }
 
-form:is(.signin, .signup),
+#auth form,
 div.inputs:is(.signin, .signup),
 div.scrolled:is(.signin, .signup),
 body.authorization {

@@ -21,13 +21,12 @@ function Confirm({
         <>
             <button
                 id="confirm"
-                className={`confirm ${className}`}
                 type="submit"
                 onFocus={(): void => selected("#confirm")}
                 onBlur={unselected}
             >
                 <i
-                    className={`confirm icon bi ${icon} ${className}`}
+                    className={`icon bi ${icon} ${className}`}
                 />
 
                 {children}

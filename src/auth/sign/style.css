@@ -1,4 +1,5 @@
-form:is(.signin, .signup) {
+#signin,
+#signup {
     display: flex;
     gap: 10px;
     text-align: left;
@@ -14,15 +15,16 @@ form:is(.signin, .signup) {
     -webkit-backdrop-filter: blur(10px);
 }
 
-form.signin {
+#signin {
     background-color: #242a54aa;
 }
 
-form.signup {
+#signup {
     background-color: #432e59aa;
 }
 
-div.scrolled:is(.signin, .signup) {
+#signin #scrolled,
+#signup #scrolled {
     display: flex;
     flex-direction: column;
     gap: 10px;
@@ -32,7 +34,8 @@ div.scrolled:is(.signin, .signup) {
     min-height: 0;
 }
 
-a.greeting:is(.signin, .signup) {
+#signin #greeting,
+#signup #greeting {
     text-decoration: none;
     justify-content: center;
     display: flex;
@@ -43,14 +46,15 @@ a.greeting:is(.signin, .signup) {
     align-items: center;
 }
 
-a.greeting:is(.signin, .signup)::before,
-a.greeting:is(.signin, .signup)::after {
+#greeting::before,
+#greeting::after {
     content: "";
     flex: 1;
     border-bottom: 1px solid #ddbbff;
 }
 
-a.logo:is(.signin, .signup) {
+#signup #logo,
+#signin #logo {
     align-self: center;
     text-decoration: none;
     justify-content: center;
@@ -59,27 +63,27 @@ a.logo:is(.signin, .signup) {
     cursor: pointer;
 }
 
-img.logo:is(.signin, .signup) {
+#logo img {
     height: 45px;
 }
 
-img.signup.logo::-moz-selection {
+#logo img.signup::-moz-selection {
     background-color: #f8eb3844;
 }
 
-img.signup.logo::selection {
+#logo img.signup::selection {
     background-color: #f8eb3844;
 }
 
-img.signin.logo::-moz-selection {
+#logo img.signin::-moz-selection {
     background-color: #38bdf844;
 }
 
-img.signin.logo::selection {
+#logo img.signin::selection {
     background-color: #38bdf844;
 }
 
-h1.logo:is(.signin, .signup) {
+#logo h1 {
     margin: 0px;
     font-size: 45px;
     letter-spacing: -2px;
@@ -87,7 +91,7 @@ h1.logo:is(.signin, .signup) {
     white-space: nowrap;
 }
 
-h1.signup.logo {
+#signup #logo h1 {
     background: linear-gradient(
         135deg,
         #8c00ff,
@@ -102,7 +106,7 @@ h1.signup.logo {
     color: transparent;
 }
 
-h1.signin.logo {
+#signin #logo h1 {
     background: linear-gradient(
         135deg,
         #a855f7,
@@ -166,7 +170,7 @@ input:is(.signin, .signup) {
     height: 28px;
 }
 
-button.confirm:is(.signin, .signup) {
+button#confirm {
     color: white;
     border: none;
     border-radius: 12px;
@@ -178,7 +182,7 @@ button.confirm:is(.signin, .signup) {
     align-items: center;
 }
 
-button.signin.confirm {
+#signin button#confirm {
     background: linear-gradient(
         135deg,
         #a855f7,
@@ -187,7 +191,7 @@ button.signin.confirm {
     );
 }
 
-button.signup.confirm {
+#signup button#confirm {
     background: linear-gradient(
         135deg,
         #8c00ff,
@@ -198,45 +202,46 @@ button.signup.confirm {
     );
 }
 
-i.confirm:is(.signin, .signup) {
+#confirm i.icon {
     margin-right: 12px;
     position: static;
     color: white;
 }
 
-h1.signup.logo::-moz-selection,
-input.signup::-moz-selection,
-a.signup.greeting::-moz-selection,
-button.signup:is(.confirm, #addition-option)::-moz-selection {
+#signup #logo *::-moz-selection,
+#signup input::-moz-selection,
+#signup #greeting::-moz-selection,
+#signup button:is(#confirm, #addition-option)::-moz-selection {
     background-color: #00000000;
     color: #f8eb38;
 }
 
-h1.signin.logo::-moz-selection,
-input.signin::-moz-selection,
-a.signin.greeting::-moz-selection,
-button.signin:is(.confirm, #addition-option)::-moz-selection {
+#signin #logo *::-moz-selection,
+#signin input::-moz-selection,
+#signin a#greeting::-moz-selection,
+#signin button:is(#confirm, #addition-option)::-moz-selection {
     background-color: #00000000;
     color: #38bdf8;
 }
 
-h1.signup.logo::selection,
-input.signup::selection,
-a.signup.greeting::selection,
-button.signup:is(.confirm, #addition-option)::selection {
+#signup #logo *::selection,
+#signup input::selection,
+#signup a#greeting::selection,
+#signup button:is(#confirm, #addition-option)::selection {
     background-color: #00000000;
     color: #f8eb38;
 }
 
-h1.signin.logo::selection,
-input.signin::selection,
-a.signin.greeting::selection,
-button.signin:is(.confirm, #addition-option)::selection {
+#signin #logo *::selection,
+#signin input::selection,
+#signin a#greeting::selection,
+#signin button:is(#confirm, #addition-option)::selection {
     background-color: #00000000;
     color: #38bdf8;
 }
 
-input:is(.signin, .signup)::placeholder {
+#signin input::placeholder,
+#signup input::placeholder {
     opacity: 1;
     color: #ddbbff;
 }

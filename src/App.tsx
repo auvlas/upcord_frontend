@@ -10,21 +10,21 @@ import Cookies from "js-cookie"
 
 import Messenger from "#src/Messenger/Messenger"
 
-import Authorization from "#auth/Authorization"
+import SignIn from "#signin"
 
-import SignIn from "#signin/SignIn"
-
-import SignUp from "#signup/SignUp"
-
-import type SignForm from "#auth/types"
+import SignUp from "#signup"
 
 
 function App() {
     return useRoutes([
         { path: '/', element: <SignIn /> },
+        { path: '/login', element: <SignIn /> },
         { path: '/signin', element: <SignIn /> },
         { path: '/signup', element: <SignUp /> },
-        { path: '/messenger', element: <SignUp /> },
+        { path: '/registr', element: <SignUp /> },
+        { path: '/registration', element: <SignUp /> },
+        { path: '/mess', element: <Messenger /> },
+        { path: '/messenger', element: <Messenger /> },
         { path: '*', element: <SignIn /> }
     ])
 }

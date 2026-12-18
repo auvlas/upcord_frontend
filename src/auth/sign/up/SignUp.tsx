@@ -1,30 +1,47 @@
 import {
     JSX,
+    useEffect,
 } from "react"
+
+import {
+    useAuthSignUpContext,
+} from "#auth/AuthContext"
+
+import Sign from "#sign"
+
+import Auth from "#auth"
 
 import GeneralOption from "#signup/GeneralOption"
 
-import Sign from "#sign/Sign"
 
+function SignUpInternal(): JSX.Element {
+    const signup = useAuthSignUpContext()
 
-function SignUp({
-    ok,
-}: {
-    ok: () => void,
-}): JSX.Element {
+    useEffect(() => {
+        signup()
+    }, [])
+
     return (
-        <>
+        <form
+            id="signup"
+        >
             <Sign
-                ok={ok}
                 ns="signup"
                 src="/upcord3.svg"
                 icon="bi-list-check"
                 href="/signup"
-                className="signup"
             >
-                <GeneralOption/>
+                <GeneralOption />
             </Sign>
-        </>
+        </form>
+    )
+}
+
+function SignUp() {
+    return (
+        <Auth>
+            <SignUpInternal />
+        </Auth>
     )
 }
 

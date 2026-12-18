@@ -11,19 +11,15 @@ import {
 function Greeting({
     href = "/",
     children = null,
-    className = ""
 }: {
     href?: string,
     children?: ReactNode,
-    className?: string
 }): JSX.Element {
     return (
         <>
             <a
-                className={`greeting ${className}`}
+                id="greeting"
                 href={href}
-                onFocus={(): void => selected("#greeting")}
-                onBlur={selected.unselected}
             >
                 {children}
             </a>

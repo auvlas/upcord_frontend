@@ -11,11 +11,9 @@ import {
 function Confirm({
     icon = "",
     children = null,
-    className = ""
 }: {
     icon?: string,
     children?: ReactNode,
-    className?: string
 }): JSX.Element {
     return (
         <>
@@ -26,7 +24,7 @@ function Confirm({
                 onBlur={unselected}
             >
                 <i
-                    className={`icon bi ${icon} ${className}`}
+                    className={`icon bi ${icon}`}
                 />
 
                 {children}

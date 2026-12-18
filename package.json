@@ -32,6 +32,7 @@
         "vite": "^8.3.0"
     },
     "imports": {
+        "#api/*": "./api/*",
         "#public/*": "./public/*",
         "#src/*": "./src/*",
         "#locales/*": "./src/locales/*",

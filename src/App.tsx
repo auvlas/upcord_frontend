@@ -1,14 +1,8 @@
 import {
-    useRoutes
+    useRoutes,
 } from "react-router"
 
-import {
-    useTouchScreen,
-} from "#src/hooks"
-
-import Cookies from "js-cookie"
-
-import Messenger from "#src/Messenger/Messenger"
+import Mess from "#mess"
 
 import SignIn from "#signin"
 
@@ -23,8 +17,8 @@ function App() {
         { path: '/signup', element: <SignUp /> },
         { path: '/registr', element: <SignUp /> },
         { path: '/registration', element: <SignUp /> },
-        { path: '/mess', element: <Messenger /> },
-        { path: '/messenger', element: <Messenger /> },
+        { path: '/mess', element: <Mess /> },
+        { path: '/messenger', element: <Mess /> },
         { path: '*', element: <SignIn /> }
     ])
 }

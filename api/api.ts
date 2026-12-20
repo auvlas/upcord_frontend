@@ -12,18 +12,18 @@ import type {
 
 
 interface CreateUser {
-    "visible-name": string
-    "user-name": string
+    visible_name: string
+    username: string
     password: string
-    "first-name"?: string
-    "second-name"?: string
-    "father-name"?: string
+    first_name?: string
+    second_name?: string
+    father_name?: string
     email?: string
     phone?: string
 }
 
 interface EntryUser {
-    "user-name": string
+    username: string
     password: string
 }
 

@@ -1,4 +1,4 @@
-body.messenger {
+#mess {
     display: flex;
     height: 100dvh;
     position: relative;
@@ -22,13 +22,14 @@ body.messenger {
     flex-direction: row;
 }
 
-div.panel {
+#mess .panel {
     display: flex;
     background-color: #11152488;
     flex-direction: column;
 }
 
-div.panel.main {
+#mess #vertical,
+#mess #horisontal {
     width: auto;
     flex: 1;
     overflow: hidden;
@@ -36,24 +37,24 @@ div.panel.main {
     min-width: 300px;
 }
 
-div.panel.main.horisontal {
-    flex-direction: row;
-}
-
-div.panel.main.vertical {
+#mess #vertical {
     flex-direction: column;
     gap: 4px;
 }
 
-div.panel.server,
-div.panel.chat,
-div.panel.option {
+#mess #horisontal {
+    flex-direction: row;
+}
+
+#mess #chat,
+#mess #server,
+#mess #option {
     box-sizing: border-box;
     padding: 4px;
     width: 60px;
 }
 
-div.panel.server {
+#mess #server {
     gap: 4px;
     border-radius: 0px 12px 12px 0px;
     margin-left: 0px;
@@ -68,7 +69,7 @@ div.servers {
     flex: 1;
 }
 
-div.panel.chat {
+#mess #chat {
     border-radius: 12px 0px 0px 12px;
     min-width: 0px;
     transition:
@@ -76,7 +77,7 @@ div.panel.chat {
         border-radius 0.8s linear(0, 0.6 40%, 1 60%, 1.1 80%, 1);
 }
 
-div.panel.option {
+#mess #option {
     border-radius: 0px;
     margin-right: 0px;
     min-width: 0px;
@@ -86,20 +87,23 @@ div.panel.option {
         border-radius 0.8s linear(0, 0.6 40%, 1 60%, 1.1 80%, 1);
 }
 
-div.panel:is(
-        .server, .chat, .option
-    ):is(:hover, :focus-within) {
+#mess .panel:is(
+        #server, #chat, #option
+):is(:hover, :focus-within) {
     min-width: 160px;
     border-radius: 12px;
 }
 
-div.panel.server:focus-within,
-div.panel.server:hover {
+#mess #server:is(
+    :focus-within, :hover
+    ) {
     margin-left: 4px;
 }
 
-div.panel.option:focus-within,
-div.panel.option:hover {
+#mess #option:is(
+    :focus-within,
+    :hover
+) {
     margin-right: 4px;
 }
 
@@ -245,10 +249,10 @@ button:is(
     font-size: 20px;
 }
 
-i.icon.control,
-i.icon.profile,
-i.icon.sender,
-img.direct-message {
+#sender i.icon,
+#sender i.icon,
+#profile i.icon,
+#direct-message-img {
     width: 100%;
     padding: 4px;
     box-sizing: border-box;
@@ -256,12 +260,12 @@ img.direct-message {
     text-align: center;
 }
 
-i.icon.profile,
-img.direct-message {
+#profile i.icon,
+#direct-message {
     width: 52px;
 }
 
-div.panel.sender {
+#mess #sender {
     position: relative;
     border-radius: 12px;
     padding: 4px;
@@ -270,7 +274,7 @@ div.panel.sender {
     margin-right: 4px;
 }
 
-textarea.sender {
+#mess #input {
     display: block;
     border-radius: 8px;
     font-size: 25px;
@@ -298,13 +302,13 @@ textarea.sender {
     outline: none;
 }
 
-textarea.sender::placeholder {
+#mess #input::placeholder {
     opacity: 1;
     font-size: 18px;
     color: #ddbbff88;
 }
 
-div.sender.buttons {
+#mess #sender {
     display: flex;
     flex-direction: row;
     position: absolute;
@@ -314,15 +318,15 @@ div.sender.buttons {
     gap: 4px;
 }
 
-div.sender.buttons.first {
+#mess #add-file {
     left: 4px;
 }
 
-div.sender.buttons.last {
+#mess #action-message {
     right: 4px;
 }
 
-i.icon.sender {
+i.icon {
     font-size: 27px;
 }
 

@@ -5,16 +5,23 @@ function MessagePanel() {
     const { t, i18n } = useTranslation("message")
 
     return (
-        <>
-            <div className="message panel">
-                <div className="header message">
-                    <button className="header message">
-                        <i className="bi bi-layers icon header message"/>
-                        {t("chat-name")}
-                    </button>
-                </div>
+        <div
+            id="message"
+            className="panel"
+        >
+            <div
+                className="header"
+            >
+                <button
+                    className="header-btn"
+                >
+                    <i
+                        className="bi bi-layers icon"
+                    />
+                    {t("chat-name")}
+                </button>
             </div>
-        </>
+        </div>
     )
 }
 

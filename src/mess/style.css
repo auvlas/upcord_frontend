@@ -107,7 +107,7 @@ div.servers {
     margin-right: 4px;
 }
 
-div.panel.message {
+#mess #message {
     background-color: transparent;
     width: auto;
     min-width: 160px;
@@ -133,25 +133,33 @@ i.icon.control.setting {
     font-size: 34px;
 }
 
-i.icon.profile {
+#mess #profile i.icon {
     font-size: 44px;
 }
 
-button:is(
-        .sender, .control, .profile, .direct-message,
-        .header):is(:focus, :hover) {
+#mess *:is(
+        #sender,
+        .control,
+        #profile,
+        #direct-message,
+        #header
+):is(:focus, :hover) {
     outline: none;
     background-color: #ddbbff40;
 }
 
-textarea.sender:hover {
+#mess #input:hover {
     outline: none;
     background-color: #ddbbff10;
 }
 
-button:is(
-        .sender, .control, .profile, .direct-message,
-        .header) {
+#mess *:is(
+        #sender,
+        .control,
+        #profile,
+        #direct-message,
+        #header
+) {
     display: grid;
     background-color: transparent;
     transition: background-color 0.6s ease-out;
@@ -162,13 +170,21 @@ button:is(
     color: #ddbbff;
 }
 
-button:is(
-        .control, .profile, .direct-message, .header) {
+#mess *:is(
+        .control,
+        #profile,
+        #direct-message,
+        #header
+) {
     grid-template-columns: 52px auto;
 }
 
-button:is(
-        .setting, .profile, .direct-message, .header) {
+#mess *:is(
+        #setting,
+        .profile,
+        #direct-message,
+        #header
+) {
     width: 100%;
     gap: 4px;
 }

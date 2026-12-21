@@ -6,10 +6,19 @@ function OptionPanel() {
 
     return (
         <>
-            <div className="panel option">
-                <div className="header option">
-                    <button className="header option member active">
-                        <i className="bi bi-people icon header option member"/>
+            <div
+                id="option"
+                className="panel"
+            >
+                <div
+                    className="header"
+                >
+                    <button
+                        id="member"
+                        className="header-btn"
+                    >
+                        <i
+                            className="bi bi-people icon"/>
                         {t("tab-member")}
                     </button>
                     <button className="header option emoji">

@@ -1,0 +1,15 @@
+#mess #chat {
+    border-radius: 12px 0px 0px 12px;
+    min-width: 0px;
+    box-sizing: border-box;
+    padding: 4px;
+    width: 60px;
+    transition:
+        min-width 0.8s linear(0, 0.6 40%, 1 60%, 1.1 80%, 1),
+        border-radius 0.8s linear(0, 0.6 40%, 1 60%, 1.1 80%, 1);
+}
+
+#mess #chat:is(:hover, :focus-within) {
+    min-width: 160px;
+    border-radius: 12px;
+}

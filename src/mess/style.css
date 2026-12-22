@@ -27,85 +27,6 @@
     flex-direction: column;
 }
 
-#mess #vertical,
-#mess #horisontal {
-    width: auto;
-    flex: 1;
-    overflow: hidden;
-    background-color: transparent;
-    min-width: 300px;
-}
-
-#mess #vertical {
-    flex-direction: column;
-    gap: 4px;
-}
-
-#mess #horisontal {
-    flex-direction: row;
-}
-
-#mess #chat,
-#mess #server,
-#mess #option {
-    box-sizing: border-box;
-    padding: 4px;
-    width: 60px;
-}
-
-#mess #server {
-    gap: 4px;
-    border-radius: 0px 12px 12px 0px;
-    margin-left: 0px;
-    min-width: 0px;
-    transition:
-        min-width 0.8s linear(0, 0.6 40%, 1 60%, 1.1 80%, 1),
-        margin-left 0.8s linear(0, 0.6 40%, 1 60%, 1.1 80%, 1),
-        border-radius 0.8s linear(0, 0.6 40%, 1 60%, 1.1 80%, 1);
-}
-
-div.servers {
-    flex: 1;
-}
-
-#mess #chat {
-    border-radius: 12px 0px 0px 12px;
-    min-width: 0px;
-    transition:
-        min-width 0.8s linear(0, 0.6 40%, 1 60%, 1.1 80%, 1),
-        border-radius 0.8s linear(0, 0.6 40%, 1 60%, 1.1 80%, 1);
-}
-
-#mess #option {
-    border-radius: 0px;
-    margin-right: 0px;
-    min-width: 0px;
-    transition:
-        min-width 0.8s linear(0, 0.6 40%, 1 60%, 1.1 80%, 1),
-        margin-right 0.8s linear(0, 0.6 40%, 1 60%, 1.1 80%, 1),
-        border-radius 0.8s linear(0, 0.6 40%, 1 60%, 1.1 80%, 1);
-}
-
-#mess .panel:is(
-        #server, #chat, #option
-):is(:hover, :focus-within) {
-    min-width: 160px;
-    border-radius: 12px;
-}
-
-#mess #server:is(
-    :focus-within, :hover
-    ) {
-    margin-left: 4px;
-}
-
-#mess #option:is(
-    :focus-within,
-    :hover
-) {
-    margin-right: 4px;
-}
-
 #mess #message {
     background-color: transparent;
     width: auto;
@@ -277,7 +198,7 @@ i.icon.header,
 }
 
 #mess #sender {
-    position: relative;
+    position: fixed;
     border-radius: 12px;
     padding: 4px;
     box-sizing: border-box;
@@ -322,7 +243,6 @@ i.icon.header,
 #mess #sender {
     display: flex;
     flex-direction: row;
-    position: absolute;
     bottom: 4px;
     height: 35px;
     padding: 4px;

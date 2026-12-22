@@ -1,0 +1,25 @@
+#mess #server {
+    gap: 4px;
+    border-radius: 0px 12px 12px 0px;
+    margin-left: 0px;
+    min-width: 0px;
+    transition:
+        min-width 0.8s linear(0, 0.6 40%, 1 60%, 1.1 80%, 1),
+        margin-left 0.8s linear(0, 0.6 40%, 1 60%, 1.1 80%, 1),
+        border-radius 0.8s linear(0, 0.6 40%, 1 60%, 1.1 80%, 1);
+    box-sizing: border-box;
+    padding: 4px;
+    width: 60px;
+}
+
+#mess #server:is(
+    :focus-within, :hover
+) {
+    margin-left: 4px;
+    min-width: 160px;
+    border-radius: 12px;
+}
+
+#mess #server-array {
+    flex: 1;
+}

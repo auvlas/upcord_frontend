@@ -17,18 +17,10 @@ function Messenger() {
             id="mess"
         >
             <Server />
-            <div
-                id="vertical"
-            >
-                <div
-                    id="horisontal"
-                >
-                    <Chat />
-                    <Message />
-                    <Option />
-                </div>
-                <Sender />
-            </div>
+            <Chat />
+            <Message />
+            <Option />
+            <Sender />
         </div>
     )
 }

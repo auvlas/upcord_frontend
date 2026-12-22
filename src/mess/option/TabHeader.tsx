@@ -1,6 +1,11 @@
 import {
+    JSX,
+    Node,
+} from "react"
+
+import {
     useTranslation,
-} from "react-i18n"
+} from "react-i18next"
 
 
 function TabHeader({
@@ -8,7 +13,7 @@ function TabHeader({
     children,
 }: {
     id: string
-    children: 
+    children: Node
 }): JSX.Element {
     return (
         <button

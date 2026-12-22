@@ -3,7 +3,7 @@ import {
 } from "react-i18next"
 
 import DirectMessage from "#server/DirectMessage"
-import ServerArray from "#server/Array"
+import Servers from "#server/Array"
 import Profile from "#server/Profile"
 
 
@@ -16,7 +16,7 @@ function Server() {
             className="panel"
         >
             <DirectMessage />
-            <ServerArray />
+            <Servers />
 
             <div
                 id="mute"
@@ -39,10 +39,10 @@ function Server() {
             </div>
 
             <button
-                id="setting"
+                id="setting-btn"
             >
                 <i
-                    className="bi bi-gear icon control setting"
+                    className="bi bi-gear icon"
                 />
                 {t("settings")}
             </button>

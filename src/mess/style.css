@@ -5,7 +5,6 @@
     box-sizing: border-box;
     gap: 4px;
     padding: 4px 0px;
-    flex: 1;
     background: linear-gradient(
         135deg,
         #23327b,
@@ -114,7 +113,7 @@ div.servers {
     flex: 1;
 }
 
-div.control.control {
+#mess *is(#mute, #setting-btn) {
     display: flex;
     flex-direction: row;
     gap: 4px;
@@ -124,12 +123,12 @@ i.icon {
     line-height: 1;
 }
 
-i.icon.control {
+#mess *is(#mute, #setting-btn) i.icon {
     font-size: 19px;
 }
 
 i.icon.header,
-i.icon.control.setting {
+#mess *is(#setting-btn) {
     font-size: 34px;
 }
 
@@ -138,27 +137,23 @@ i.icon.control.setting {
 }
 
 #mess *:is(
-        #sender,
-        .control,
-        #profile,
-        #direct-message,
-        #header
+    #sender, #mic, #volume,
+    #setting-btn, #profile,
+    #direct-message, #header
 ):is(:focus, :hover) {
     outline: none;
     background-color: #ddbbff40;
 }
 
-#mess #input:hover {
+#mess #sender #input:hover {
     outline: none;
     background-color: #ddbbff10;
 }
 
 #mess *:is(
-        #sender,
-        .control,
-        #profile,
-        #direct-message,
-        #header
+    #sender, #mute,
+    #setting-btn, #profile,
+    #direct-message, #header
 ) {
     display: grid;
     background-color: transparent;
@@ -171,29 +166,25 @@ i.icon.control.setting {
 }
 
 #mess *:is(
-        .control,
-        #profile,
-        #direct-message,
-        #header
+    #mute, #setting-btn,
+    #direct-message, #header
 ) {
     grid-template-columns: 52px auto;
 }
 
 #mess *:is(
-        #setting,
-        .profile,
-        #direct-message,
-        #header
+    #setting-btn, #profile,
+    #direct-message, #header
 ) {
     width: 100%;
     gap: 4px;
 }
 
-button.header.message {
+#mess #message #header {
     margin-top: 4px;
 }
 
-#option #header {
+#mess #option #header .header-btn {
     display: grid;
     visibility: hidden;
     pointer-events: none;
@@ -207,21 +198,21 @@ button.header.message {
         visibility 0.8s ease;
 }
 
-div.header.option {
+#mess #option #header {
     height: 52px;
     overflow: hidden;
     transition: height 0.8s ease 0.4s;
 }
 
-div.header.option:hover,
-div.header.option:has(:focus-visible) {
+#mess #option #header:hover,
+#mess #option #header:has(:focus-visible) {
     height: 220px;
     transition: height 0.8s ease;
 }
 
-div.header.option > button.header.option.active,
-div.header.option:hover > button.header.option,
-div.header.option:has(:focus-visible) > button.header.option {
+#mess #option #header .header-btn.active,
+#mess #option #header .header-btn.active,
+#mess #option #header:has(:focus-visible) .header-btn.active {
     visibility: visible;
     pointer-events: auto;
     opacity: 1;
@@ -234,34 +225,38 @@ div.header.option:has(:focus-visible) > button.header.option {
         visibility 0.8s ease 0.4s;
 }
 
-div.header.option > button.header.option.active {
+#mess #option #header .header-btn.active {
     z-index: 1;
 }
 
 @starting-style {
-    div.header.option:hover > button.header.option,
-    div.header.option:has(:focus-visible) > button.header.option {
+    #mess #option #header:hover .header-btn,
+    #mess #option #header:has(:focus-visible) .header-btn {
         opacity: 0;
         translate: 0 -52px;
     }
 }
 
-div.header {
+#mess #option #header .header-btn {
     display: grid;
     gap: 4px;
 }
 
-button:is(
-        .profile, .direct-message, .header) {
+#mess *:is(
+    #profile, #header,
+    #direct-message
+) {
     height: 52px;
 }
 
-button.setting {
+#mess #server #setting-btn {
     height: 42px;
 }
 
-button:is(
-        .profile, .setting, .direct-message, .header) {
+#mess *:is(
+    #profile, #setting,
+    #direct-message, #header
+) {
     font-size: 20px;
 }
 
@@ -276,8 +271,8 @@ button:is(
     text-align: center;
 }
 
-#profile i.icon,
-#direct-message {
+#mess #profile i.icon,
+#mess #direct-message {
     width: 52px;
 }
 
@@ -347,19 +342,19 @@ i.icon {
 }
 
 @media (min-width: 500px) {
-    div.panel.chat {
+    #mess #chat {
         width: clamp(60px, 60px + (100dvw - 500px) * (50 / 58), 110px);
         border-top-right-radius: clamp(0px, (100dvw - 500px) * (6 / 58), 6px);
         border-bottom-right-radius: clamp(0px, (100dvw - 500px) * (6 / 58), 6px);
     }
 
-    div.panel.option {
+    #mess #option {
         border-top-right-radius: clamp(0px, (100dvw - 500px) * (12 / 58), 12px);
         border-bottom-right-radius: clamp(0px, (100dvw - 500px) * (12 / 58), 12px);
         margin-right: clamp(0px, (100dvw - 500px) * (4 / 58), 4px);
     }
 
-    div.panel.server {
+    #mess #server {
         border-top-left-radius: clamp(0px, (100dvw - 500px) * (12 / 58), 12px);
         border-bottom-left-radius: clamp(0px, (100dvw - 500px) * (12 / 58), 12px);
         margin-left: clamp(0px, (100dvw - 500px) * (4 / 58), 4px);
@@ -367,25 +362,25 @@ i.icon {
 }
 
 @media (min-width: 558px) {
-    div.panel.option {
+    #mess #option {
         border-top-right-radius: 12px;
         border-bottom-right-radius: 12px;
         margin-right: 4px;
     }
 
-    div.panel.server {
+    #mess #server {
         border-top-left-radius: 12px;
         border-bottom-left-radius: 12px;
         margin-left: 4px;
     }
 
-    div.panel.chat {
+    #mess #chat {
         width: clamp(110px, 110px + (100dvw - 558px) * (50 / 100), 160px);
         border-top-right-radius: clamp(6px, 6px + (100dvw - 558px) * (6 / 100), 12px);
         border-bottom-right-radius: clamp(6px, 6px + (100dvw - 558px) * (6 / 100), 12px);
     }
 
-    div.panel.option {
+    #mess #option {
         width: clamp(60px, 60px + (100dvw - 558px) * (50 / 100), 110px);
         border-top-left-radius: clamp(0px, (100dvw - 558px) * (6 / 100), 6px);
         border-bottom-left-radius: clamp(0px, (100dvw - 558px) * (6 / 100), 6px);
@@ -393,13 +388,13 @@ i.icon {
 }
 
 @media (min-width: 658px) {
-    div.panel.chat {
+    #mess #chat {
         width: 160px;
         border-top-right-radius: 12px;
         border-bottom-right-radius: 12px;
     }
 
-    div.panel.option {
+    #mess #option {
         width: clamp(110px, 110px + (100dvw - 658px) * (50 / 50), 160px);
         border-top-left-radius: clamp(6px, 6px + (100dvw - 658px) * (6 / 50), 12px);
         border-bottom-left-radius: clamp(6px, 6px + (100dvw - 658px) * (6 / 50), 12px);
@@ -407,105 +402,99 @@ i.icon {
 }
 
 @media (min-width: 708px) {
-    div.panel.option {
+    #mess #option {
         width: 160px;
         border-top-left-radius: 12px;
         border-bottom-left-radius: 12px;
     }
 
-    div.panel:is(
-        .server, .chat, .option
+    #mess *:is(
+        #server, #chat, #option
     ):is(:hover, :focus-within) {
         min-width: 260px;
     }
 }
 
 @media (min-width: 1200px) {
-    div.panel.chat,
-    div.panel.option {
+    #mess *is(#chat, #option) {
         width: clamp(160px, 160px + (100dvw - 1200px) * (100 / 200), 260px);
     }
 }
 
 @media (min-width: 1400px) {
-    div.panel.chat,
-    div.panel.option {
+    #mess *is(#chat, #option) {
         width: 260px;
     }
 
-    div.panel:is(
-        .server, .chat, .option
+    #mess *:is(
+        #server, #chat, #option
     ):is(:hover, :focus-within) {
         min-width: 360px;
     }
 
-    div.panel.server {
+    #mess #server {
         width: clamp(60px, 60px + (100dvw - 1400px) * (200 / 200), 260px);
     }
 }
 
 @media (min-width: 1600px) {
-    div.panel.server {
+    #mess #server {
         width: 260px;
     }
 }
 
 @media (min-width: 1800px) {
-    div.panel.chat,
-    div.panel.option {
+    #mess *:is(#chat, #option) {
         width: clamp(260px, 260px + (100dvw - 1800px) * (100 / 200), 360px);
     }
 }
 
 @media (min-width: 2000px) {
-    div.panel.chat,
-    div.panel.option {
+    #mess *:is(#chat, #option) {
         width: 360px;
     }
 
-    div.panel:is(
-        .server, .chat, .option
+    #mess *:is(
+        #server, #chat, #option
     ):is(:hover, :focus-within) {
         min-width: 460px;
     }
 
-    div.panel.server {
+    #mess #server {
         width: clamp(260px, 260px + (100dvw - 2000px) * (100 / 100), 360px);
     }
 }
 
 @media (min-width: 2100px) {
-    div.panel.server {
+    #mess #server {
         width: 360px;
     }
 
-    div.panel.chat,
-    div.panel.option {
+    #mess *:is(#chat, #option) {
         width: clamp(360px, 360px + (100dvw - 2100px) * (100 / 200), 460px);
     }
 }
 
 @media (min-width: 2300px) {
-    div.panel.chat,
-    div.panel.option {
+    #mess *:is(#chat, #option) {
         width: 460px;
     }
 
-    div.panel:is(
-        .server, .chat, .option
+    #mess *:is(
+        #server, #chat, #option
     ):is(:hover, :focus-within) {
         min-width: 560px;
     }
 }
 
 @media (min-width: 2500px) {
-    div.panel.server {
+    #mess #server {
         width: clamp(360px, 360px + (100dvw - 2500px) * (100 / 200), 460px);
     }
 }
 
 @media (min-width: 2700px) {
-    div.panel.server {
+    #mess #server {
         width: 460px;
     }
 }

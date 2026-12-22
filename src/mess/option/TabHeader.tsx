@@ -70,3 +70,17 @@ function TabGifHeader(): JSX.Element {
         </TabHeader>
     )
 }
+
+export {
+    TabMemberHeader,
+    TabEmojiHeader,
+    TabStickerHeader,
+    TabGifHeader,
+}
+
+export default {
+    TabMemberHeader,
+    TabEmojiHeader,
+    TabStickerHeader,
+    TabGifHeader,
+}

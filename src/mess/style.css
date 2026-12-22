@@ -193,7 +193,7 @@ button.header.message {
     margin-top: 4px;
 }
 
-div.header.option > button.header.option {
+#option #header {
     display: grid;
     visibility: hidden;
     pointer-events: none;

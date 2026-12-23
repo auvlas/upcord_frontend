@@ -123,7 +123,7 @@
     color: #f8eb38;
 }
 
-i.icon {
+#auth i.icon {
     position: absolute;
     color: white;
     left: 12px;

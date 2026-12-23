@@ -5,6 +5,8 @@ import {
 import AddFile from "#sender/AddFile"
 import ActionMessage from "#sender/ActionMessage"
 
+import "#sender/style.css"
+
 
 function Sender() {
     const { t, i18n } = useTranslation("sender")

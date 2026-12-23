@@ -19,7 +19,7 @@ function OptionPanel() {
             className="panel"
         >
             <div
-                id="header"
+                className="header"
             >
                 <TabMemberHeader />
                 <TabEmojiHeader />

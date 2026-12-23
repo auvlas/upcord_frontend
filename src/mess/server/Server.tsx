@@ -6,6 +6,8 @@ import DirectMessage from "#server/DirectMessage"
 import Servers from "#server/Array"
 import Profile from "#server/Profile"
 
+import "#server/style.css"
+
 
 function Server() {
     const { t, i18n } = useTranslation("server")
@@ -18,25 +20,21 @@ function Server() {
             <DirectMessage />
             <Servers />
 
-            <div
-                id="mute"
+            <button
+                id="mute-mic"
             >
-                <button
-                    id="mic"
-                >
-                    <i
-                        className="bi bi-mic-mute icon"
-                    />
-                </button>
+                <i
+                    className="bi bi-mic-mute icon"
+                />
+            </button>
 
-                <button
-                    id="volume"
-                >
-                    <i
-                        className="bi bi-volume-mute icon"
-                    />
-                </button>
-            </div>
+            <button
+                id="mute-volume"
+            >
+                <i
+                    className="bi bi-volume-mute icon"
+                />
+            </button>
 
             <button
                 id="setting-btn"

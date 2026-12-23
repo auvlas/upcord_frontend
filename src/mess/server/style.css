@@ -3,13 +3,13 @@
     border-radius: 0px 12px 12px 0px;
     margin-left: 0px;
     min-width: 0px;
+    box-sizing: border-box;
+    padding: 4px;
+    width: 60px;
     transition:
         min-width 0.8s linear(0, 0.6 40%, 1 60%, 1.1 80%, 1),
         margin-left 0.8s linear(0, 0.6 40%, 1 60%, 1.1 80%, 1),
         border-radius 0.8s linear(0, 0.6 40%, 1 60%, 1.1 80%, 1);
-    box-sizing: border-box;
-    padding: 4px;
-    width: 60px;
 }
 
 #mess #server:is(
@@ -20,6 +20,90 @@
     border-radius: 12px;
 }
 
-#mess #server-array {
+#mess #server #direct-message {
+    width: 52px;
+    height: 52px;
+    font-size: 20px;
+    width: 100%;
+    padding: 4px;
+}
+
+#mess #server #direct-message-img {
+    width: 100%;
+    padding: 4px;
+    box-sizing: border-box;
+    border-radius: 4px;
+    text-align: center;
+}
+
+#mess #server .icon {
+    width: 100%;
+    padding: 4px;
+    box-sizing: border-box;
+    border-radius: 4px;
+    text-align: center;
+    line-height: 1;
+}
+
+#mess #server #server-array {
     flex: 1;
+}
+
+#mess #server *:is(
+    #setting-btn,
+    #profile-btn,
+    #direct-message
+) {
+    height: 42px;
+    font-size: 20px;
+    display: grid;
+    grid-template-columns: 52px auto;
+}
+
+#mess #server *:is(
+    #setting-btn,
+    #profile-btn
+) .icon {
+    font-size: 34px;
+}
+
+#mess #server *:is(
+    #mute-mic,
+    #mute-volume,
+) {
+    font-size: 15px;
+    display: flex;
+    flex-direction: row;
+    height: 32px;
+}
+
+#mess #server *:is(
+    #mute-mic,
+    #mute-volume,
+    #setting-btn,
+    #direct-message,
+    #profile-btn,
+):is(:focus, :hover) {
+    outline: none;
+    background-color: #ddbbff40;
+}
+
+#mess #server *:is(
+    #mute-mic,
+    #mute-volume,
+    #setting-btn,
+    #direct-message,
+    #profile-btn,
+) {
+    position: relative;
+    background-color: transparent;
+    transition: background-color 0.6s ease-out;
+    border-radius: 8px;
+    border: none;
+    padding: 0px;
+    align-items: center;
+    justify-content: start;
+    color: #ddbbff;
+    width: 100%;
+    gap: 4px;
 }

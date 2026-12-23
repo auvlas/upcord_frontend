@@ -1,0 +1,35 @@
+#mess #message {
+    background-color: transparent;
+    width: auto;
+    min-width: 160px;
+    flex: 1;
+}
+
+#mess #message .header {
+    margin-top: 4px;
+    height: 52px;
+    font-size: 20px;
+    width: 100%;
+    gap: 4px;
+    outline: none;
+    background-color: #ddbbff40;
+    display: grid;
+    background-color: transparent;
+    transition: background-color 0.6s ease-out;
+    border-radius: 8px;
+    border: none;
+    padding: 0px;
+    align-items: center;
+    color: #ddbbff;
+    grid-template-columns: 52px auto;
+    width: 100%;
+    gap: 4px;
+    height: 52px;
+    font-size: 20px;
+}
+
+#mess #message .header .icon {
+    line-height: 1;
+    font-size: 34px;
+
+}

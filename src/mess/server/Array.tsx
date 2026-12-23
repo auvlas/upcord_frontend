@@ -1,7 +1,7 @@
 function ServerArray() {
     return (
         <>
-            <div className="servers"/>
+            <div id="server-array"/>
         </>
     )
 }

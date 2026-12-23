@@ -58,6 +58,7 @@
     font-size: 20px;
     display: grid;
     grid-template-columns: 52px auto;
+    white-space: nowrap;
 }
 
 #mess #server *:is(

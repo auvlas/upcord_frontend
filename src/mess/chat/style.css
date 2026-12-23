@@ -13,3 +13,89 @@
     min-width: 160px;
     border-radius: 12px;
 }
+
+@media (min-width: 500px) {
+    #mess #chat {
+        width: clamp(60px, 60px + (100dvw - 500px) * (50 / 58), 110px);
+        border-top-right-radius: clamp(0px, (100dvw - 500px) * (6 / 58), 6px);
+        border-bottom-right-radius: clamp(0px, (100dvw - 500px) * (6 / 58), 6px);
+    }
+}
+
+@media (min-width: 558px) {
+    #mess #chat {
+        width: clamp(110px, 110px + (100dvw - 558px) * (50 / 100), 160px);
+        border-top-right-radius: clamp(6px, 6px + (100dvw - 558px) * (6 / 100), 12px);
+        border-bottom-right-radius: clamp(6px, 6px + (100dvw - 558px) * (6 / 100), 12px);
+    }
+}
+
+@media (min-width: 658px) {
+    #mess #chat {
+        width: 160px;
+        border-top-right-radius: 12px;
+        border-bottom-right-radius: 12px;
+    }
+}
+
+@media (min-width: 708px) {
+    #mess #chat:is(
+        :hover, :focus-within
+    ) {
+        min-width: 260px;
+    }
+}
+
+@media (min-width: 1200px) {
+    #mess #chat {
+        width: clamp(160px, 160px + (100dvw - 1200px) * (100 / 200), 260px);
+    }
+}
+
+@media (min-width: 1400px) {
+    #mess #chat {
+        width: 260px;
+    }
+
+    #mess #chat:is(
+        :hover, :focus-within
+    ) {
+        min-width: 360px;
+    }
+}
+
+@media (min-width: 1800px) {
+    #mess #chat {
+        width: clamp(260px, 260px + (100dvw - 1800px) * (100 / 200), 360px);
+    }
+}
+
+@media (min-width: 2000px) {
+    #mess #chat {
+        width: 360px;
+    }
+
+    #mess #chat:is(
+        :hover, :focus-within
+    ) {
+        min-width: 460px;
+    }
+}
+
+@media (min-width: 2100px) {
+    #mess #chat {
+        width: clamp(360px, 360px + (100dvw - 2100px) * (100 / 200), 460px);
+    }
+}
+
+@media (min-width: 2300px) {
+    #mess #chat {
+        width: 460px;
+    }
+
+    #mess #chat:is(
+        :hover, :focus-within
+    ) {
+        min-width: 560px;
+    }
+}

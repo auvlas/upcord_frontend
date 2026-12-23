@@ -1,5 +1,7 @@
 import { useTranslation } from "react-i18next"
 
+import "#message/style.css"
+
 
 function MessagePanel() {
     const { t, i18n } = useTranslation("message")

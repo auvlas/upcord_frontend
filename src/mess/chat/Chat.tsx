@@ -1,5 +1,7 @@
 import { useTranslation } from "react-i18next"
 
+import "#chat/style.css"
+
 
 function ChatPanel() {
     const { t, i18n } = useTranslation("chat")

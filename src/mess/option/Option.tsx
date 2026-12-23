@@ -9,6 +9,8 @@ import {
     TabGifHeader,
 } from "#option/TabHeader"
 
+import "#option/style.css"
+
 
 function OptionPanel() {
     const { t, i18n } = useTranslation("option")

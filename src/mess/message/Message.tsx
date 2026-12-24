@@ -1,4 +1,6 @@
-import { useTranslation } from "react-i18next"
+import {
+    useTranslation,
+} from "react-i18next"
 
 import "#message/style.css"
 
@@ -18,7 +20,7 @@ function MessagePanel() {
                     className="header-btn"
                 >
                     <i
-                        className="bi bi-layers icon"
+                        className="bi bi-chat icon"
                     />
                     {t("chat-name")}
                 </button>

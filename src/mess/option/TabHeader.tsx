@@ -14,9 +14,11 @@ import {
 
 function TabHeader({
     id,
+    icon,
     children,
 }: {
     id: string
+    icon: string
     children: ReactNode
 }): JSX.Element {
     const active = useActiveHeader()
@@ -27,7 +29,7 @@ function TabHeader({
             className={`header-btn ${id == active ? "active" : ""}`}
         >
             <i
-                className="bi bi-people icon"
+                className={`bi ${icon} icon`}
             />
             {children}
         </button>
@@ -40,6 +42,7 @@ function TabMemberHeader(): JSX.Element {
     return (
         <TabHeader
             id="member-hdr"
+            icon="bi-people"
         >
             {t("tab-member")}
         </TabHeader>
@@ -52,6 +55,7 @@ function TabEmojiHeader(): JSX.Element {
     return (
         <TabHeader
             id="emoji-hdr"
+            icon="bi-emoji-smile"
         >
             {t("tab-emoji")}
         </TabHeader>
@@ -64,6 +68,7 @@ function TabStickerHeader(): JSX.Element {
     return (
         <TabHeader
             id="sticker-hdr"
+            icon="bi-car-front"
         >
             {t("tab-sticker")}
         </TabHeader>
@@ -76,6 +81,7 @@ function TabGifHeader(): JSX.Element {
     return (
         <TabHeader
             id="gif-hdr"
+            icon="bi-filetype-gif"
         >
             {t("tab-gif")}
         </TabHeader>

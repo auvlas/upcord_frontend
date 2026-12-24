@@ -3,7 +3,6 @@
     margin-right: 0px;
     min-width: 0px;
     box-sizing: border-box;
-    padding: 4px;
     width: 60px;
     transition:
         min-width 0.8s linear(0, 0.6 40%, 1 60%, 1.1 80%, 1),
@@ -19,13 +18,34 @@
     border-radius: 12px;
 }
 
+#mess #option .header .header-btn:is(
+    :focus-within, :hover
+) {
+    outline: none;
+    background-color: #ddbbff40;
+}
+
+#mess #option .header .header-btn .icon {
+    align-self: flex-start;
+    padding: 4px;
+    font-size: 30px;
+}
+
 #mess #option .header .header-btn {
-    display: grid;
-    visibility: hidden;
-    pointer-events: none;
-    opacity: 0;
-    translate: 0 -52px;
-    display: grid;
+    display: flex;
+    position: relative;
+    height: 42px;
+    background-color: transparent;
+    border-radius: 8px;
+    border: none;
+    padding: 0px;
+    color: #ddbbff;
+    width: 100%;
+    font-size: 20px;
+    white-space: nowrap;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
     gap: 4px;
 
     transition:
@@ -36,18 +56,25 @@
 }
 
 #mess #option .header {
-    height: 52px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border-radius: 12px;
+    padding: 4px;
+    height: 42px;
     overflow: hidden;
     transition: height 0.8s ease 0.4s;
+    gap: 4px;
 }
 
 #mess #option .header:hover,
 #mess #option .header:has(:focus-visible) {
-    height: 220px;
+    height: 180px;
     transition: height 0.8s ease;
 }
 
 #mess #option .header .header-btn.active,
+#mess #option .header:hover .header-btn,
 #mess #option .header:has(:focus-visible) .header-btn {
     visibility: visible;
     pointer-events: auto;
@@ -66,7 +93,7 @@
     #mess #option .header:hover .header-btn,
     #mess #option .header:has(:focus-visible) .header-btn {
         opacity: 0;
-        translate: 0 -52px;
+        translate: 0 -42px;
     }
 }
 

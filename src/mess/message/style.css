@@ -6,30 +6,41 @@
 }
 
 #mess #message .header {
-    margin-top: 4px;
-    height: 52px;
-    font-size: 20px;
-    width: 100%;
-    gap: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background-color: #11152488;
+    padding: 4px;
+}
+
+#mess #message .header-btn:is(
+    :focus-within, :hover
+) {
     outline: none;
     background-color: #ddbbff40;
-    display: grid;
+}
+
+#mess #message .header-btn {
+    display: flex;
+    position: relative;
+    height: 42px;
     background-color: transparent;
     transition: background-color 0.6s ease-out;
     border-radius: 8px;
     border: none;
     padding: 0px;
-    align-items: center;
     color: #ddbbff;
-    grid-template-columns: 52px auto;
     width: 100%;
     gap: 4px;
-    height: 52px;
     font-size: 20px;
+    white-space: nowrap;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
 }
 
 #mess #message .header .icon {
-    line-height: 1;
-    font-size: 34px;
-
+    padding: 4px;
+    font-size: 30px;
 }

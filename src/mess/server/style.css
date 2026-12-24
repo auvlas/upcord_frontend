@@ -20,14 +20,6 @@
     border-radius: 12px;
 }
 
-#mess #server #direct-message {
-    width: 52px;
-    height: 52px;
-    font-size: 20px;
-    width: 100%;
-    padding: 4px;
-}
-
 #mess #server #direct-message-img {
     width: 100%;
     padding: 4px;
@@ -107,4 +99,84 @@
     color: #ddbbff;
     width: 100%;
     gap: 4px;
+}
+
+@media (min-width: 500px) {
+    #mess #server {
+        border-top-left-radius: clamp(0px, (100dvw - 500px) * (12 / 58), 12px);
+        border-bottom-left-radius: clamp(0px, (100dvw - 500px) * (12 / 58), 12px);
+        margin-left: clamp(0px, (100dvw - 500px) * (4 / 58), 4px);
+    }
+}
+
+@media (min-width: 558px) {
+    #mess #server {
+        border-top-left-radius: 12px;
+        border-bottom-left-radius: 12px;
+        margin-left: 4px;
+    }
+}
+
+@media (min-width: 708px) {
+    #mess #server:is(
+        :hover, :focus-within
+    ) {
+        min-width: 260px;
+    }
+}
+
+@media (min-width: 1400px) {
+    #mess #server:is(
+        :hover, :focus-within
+    ) {
+        min-width: 360px;
+    }
+
+    #mess #server {
+        width: clamp(60px, 60px + (100dvw - 1400px) * (200 / 200), 260px);
+    }
+}
+
+@media (min-width: 1600px) {
+    #mess #server {
+        width: 260px;
+    }
+}
+
+@media (min-width: 2000px) {
+    #mess #server:is(
+        :hover, :focus-within
+    ) {
+        min-width: 460px;
+    }
+
+    #mess #server {
+        width: clamp(260px, 260px + (100dvw - 2000px) * (100 / 100), 360px);
+    }
+}
+
+@media (min-width: 2100px) {
+    #mess #server {
+        width: 360px;
+    }
+}
+
+@media (min-width: 2300px) {
+    #mess #server:is(
+        :hover, :focus-within
+    ) {
+        min-width: 560px;
+    }
+}
+
+@media (min-width: 2500px) {
+    #mess #server {
+        width: clamp(360px, 360px + (100dvw - 2500px) * (100 / 200), 460px);
+    }
+}
+
+@media (min-width: 2700px) {
+    #mess #server {
+        width: 460px;
+    }
 }

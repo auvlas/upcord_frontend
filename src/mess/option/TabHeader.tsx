@@ -1,11 +1,15 @@
 import {
     JSX,
-    Node,
+    ReactNode,
 } from "react"
 
 import {
     useTranslation,
 } from "react-i18next"
+
+import {
+    useActiveHeader,
+} from "#option/ActiveHeaderContext"
 
 
 function TabHeader({
@@ -13,12 +17,14 @@ function TabHeader({
     children,
 }: {
     id: string
-    children: Node
+    children: ReactNode
 }): JSX.Element {
+    const active = useActiveHeader()
+
     return (
         <button
             id={id}
-            className="header-btn"
+            className={`header-btn ${id == active ? "active" : ""}`}
         >
             <i
                 className="bi bi-people icon"

@@ -1,6 +1,10 @@
 import {
-    useTranslation
+    useTranslation,
 } from "react-i18next"
+
+import {
+    ActiveHeaderProvider,
+} from "#option/ActiveHeaderContext.tsx"
 
 import {
     TabMemberHeader,
@@ -23,10 +27,12 @@ function OptionPanel() {
             <div
                 className="header"
             >
-                <TabMemberHeader />
-                <TabEmojiHeader />
-                <TabStickerHeader />
-                <TabGifHeader />
+                <ActiveHeaderProvider>
+                    <TabMemberHeader />
+                    <TabEmojiHeader />
+                    <TabStickerHeader />
+                    <TabGifHeader />
+                </ActiveHeaderProvider>
             </div>
         </div>
     )

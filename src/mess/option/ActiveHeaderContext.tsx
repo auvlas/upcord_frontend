@@ -13,19 +13,19 @@ function useActiveHeader() {
     return useContext(ActiveHeaderContext).active
 }
 
-function useActiveMember() {
+function useMemberHeader() {
     return useContext(ActiveHeaderContext).member
 }
 
-function useActiveEmoji() {
+function useEmojiHeader() {
     return useContext(ActiveHeaderContext).emoji
 }
 
-function useActiveSticker() {
+function useStickerHeader() {
     return useContext(ActiveHeaderContext).sticker
 }
 
-function useActiveGif() {
+function useGifHeader() {
     return useContext(ActiveHeaderContext).gif
 }
 
@@ -34,22 +34,22 @@ function ActiveHeaderProvider({
 }: {
     children: ReactNode
 }) {
-    const [active, setActive] = useState("member-hdr")
+    const [active, setActive] = useState("member")
 
     const member = useCallback(() => {
-        setActive("member-hdr")
+        setActive("member")
     }, [])
 
     const emoji = useCallback(() => {
-        setActive("emoji-hdr")
+        setActive("emoji")
     })
 
     const sticker = useCallback(() => {
-        setActive("sticker-hdr")
+        setActive("sticker")
     })
 
     const gif = useCallback(() => {
-        setActive("gif-hdr")
+        setActive("gif")
     })
 
     return (
@@ -68,18 +68,18 @@ function ActiveHeaderProvider({
 
 export {
     useActiveHeader,
-    useActiveMember,
-    useActiveEmoji,
-    useActiveSticker,
-    useActiveGif,
+    useMemberHeader,
+    useEmojiHeader,
+    useStickerHeader,
+    useGifHeader,
     ActiveHeaderProvider,
 }
 
 export default {
     useActiveHeader,
-    useActiveMember,
-    useActiveEmoji,
-    useActiveSticker,
-    useActiveGif,
+    useMemberHeader,
+    useEmojiHeader,
+    useStickerHeader,
+    useGifHeader,
     ActiveHeaderProvider,
 }

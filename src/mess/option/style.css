@@ -25,14 +25,50 @@
     background-color: #ddbbff40;
 }
 
+#mess #option .header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border-radius: 12px;
+    box-sizing: border-box;
+    padding: 4px;
+    height: 50px;
+    overflow: hidden;
+    transition: height 0.8s ease;
+    gap: 4px;
+}
+
+#mess #option .header:hover,
+#mess #option .header:has(:focus-visible) {
+    height: 188px;
+    transition: height 0.8s ease;
+}
+
 #mess #option .header .header-btn .icon {
     position: absolute;
     left: 8px;
     font-size: 30px;
 }
 
+#mess #option .header .header-btn#member-hdr {
+    --index: 0;
+}
+
+#mess #option .header .header-btn#emoji-hdr {
+    --index: 1;
+}
+
+#mess #option .header .header-btn#sticker-hdr {
+    --index: 2;
+}
+
+#mess #option .header .header-btn#gif-hdr {
+    --index: 3;
+}
+
 #mess #option .header .header-btn {
     display: flex;
+    visibility: hidden;
     position: relative;
     height: 42px;
     background-color: transparent;
@@ -47,54 +83,42 @@
     justify-content: center;
     flex-shrink: 0;
     gap: 4px;
-    translate: 0px -42px;
+    opacity: 0;
+    z-index: 0;
+    translate: 0px calc(var(--index) * -46px);
 
     transition:
         background-color 0.6s ease-out,
         opacity 0.8s ease,
         translate 0.8s ease,
-        visibility 0.8s ease;
+        z-index 0s linear 0.8s,
+        visibility 0s linear 0.8s;
 }
 
-#mess #option .header {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    border-radius: 12px;
-    box-sizing: border-box;
-    padding: 4px;
-    height: 50px;
-    overflow: hidden;
-    transition: height 0.8s ease 0.4s;
-    gap: 4px;
+#mess #option .header .header-btn.active {
+    opacity: 1;
+    visibility: visible;
+    z-index: 2;
 }
 
-#mess #option .header:hover,
-#mess #option .header:has(:focus-visible) {
-    height: 188px;
-    transition: height 0.8s ease;
-}
-
-#mess #option .header .header-btn.active,
 #mess #option .header:hover .header-btn,
 #mess #option .header:has(:focus-visible) .header-btn {
+    visibility: visible;
     opacity: 1;
     translate: 0 0;
     z-index: 1;
 
     transition:
         background-color 0.6s ease-out,
-        opacity 0.8s ease 0.4s,
-        translate 0.8s ease 0.4s,
-        visibility 0.8s ease 0.4s;
+        opacity 0.8s ease,
+        translate 0.8s ease,
+        z-index 0s linear 0.8s,
+        visibility 0s linear 0s;
 }
 
-@starting-style {
-    #mess #option .header:hover .header-btn,
-    #mess #option .header:has(:focus-visible) .header-btn {
-        opacity: 0;
-        translate: 0px -42px;
-    }
+#mess #option .header:hover .header-btn.active,
+#mess #option .header:has(:focus-visible) .header-btn.active {
+    z-index: 2;
 }
 
 @media (min-width: 500px) {
@@ -184,4 +208,3 @@
         min-width: 560px;
     }
 }
-

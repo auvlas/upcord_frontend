@@ -9,24 +9,35 @@ import {
 
 import {
     useActiveHeader,
+    useMemberHeader,
+    useEmojiHeader,
+    useStickerHeader,
+    useGifHeader,
 } from "#option/ActiveHeaderContext"
 
 
 function TabHeader({
     id,
+    mode,
     icon,
+    onClick,
     children,
 }: {
-    id: string
-    icon: string
-    children: ReactNode
+    id?: string
+    mode?: string
+    icon?: string
+    onClick?: () => void
+    children?: ReactNode
 }): JSX.Element {
     const active = useActiveHeader()
 
     return (
         <button
             id={id}
-            className={`header-btn ${id == active ? "active" : ""}`}
+            onClick={onClick}
+            className={`header-btn ${
+                mode == active ? "active" : ""
+            }`}
         >
             <i
                 className={`bi ${icon} icon`}
@@ -42,6 +53,8 @@ function TabMemberHeader(): JSX.Element {
     return (
         <TabHeader
             id="member-hdr"
+            mode="member"
+            onClick={useMemberHeader()}
             icon="bi-people"
         >
             {t("tab-member")}
@@ -55,6 +68,8 @@ function TabEmojiHeader(): JSX.Element {
     return (
         <TabHeader
             id="emoji-hdr"
+            mode="emoji"
+            onClick={useEmojiHeader()}
             icon="bi-emoji-smile"
         >
             {t("tab-emoji")}
@@ -68,6 +83,8 @@ function TabStickerHeader(): JSX.Element {
     return (
         <TabHeader
             id="sticker-hdr"
+            mode="sticker"
+            onClick={useStickerHeader()}
             icon="bi-car-front"
         >
             {t("tab-sticker")}
@@ -81,6 +98,8 @@ function TabGifHeader(): JSX.Element {
     return (
         <TabHeader
             id="gif-hdr"
+            mode="gif"
+            onClick={useGifHeader()}
             icon="bi-filetype-gif"
         >
             {t("tab-gif")}

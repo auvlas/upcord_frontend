@@ -8,12 +8,12 @@ import {
 } from "react-i18next"
 
 import {
-    useActiveHeader,
-    useMemberHeader,
-    useEmojiHeader,
-    useStickerHeader,
-    useGifHeader,
-} from "#option/ActiveHeaderContext"
+    useActiveOption,
+    useMemberOption,
+    useEmojiOption,
+    useStickerOption,
+    useGifOption,
+} from "#option/ActiveOptionContext"
 
 
 function TabHeader({
@@ -29,7 +29,7 @@ function TabHeader({
     onClick?: () => void
     children?: ReactNode
 }): JSX.Element {
-    const active = useActiveHeader()
+    const active = useActiveOption()
 
     return (
         <button
@@ -54,7 +54,7 @@ function TabMemberHeader(): JSX.Element {
         <TabHeader
             id="member-hdr"
             mode="member"
-            onClick={useMemberHeader()}
+            onClick={useMemberOption()}
             icon="bi-people"
         >
             {t("tab-member")}
@@ -69,7 +69,7 @@ function TabEmojiHeader(): JSX.Element {
         <TabHeader
             id="emoji-hdr"
             mode="emoji"
-            onClick={useEmojiHeader()}
+            onClick={useEmojiOption()}
             icon="bi-emoji-smile"
         >
             {t("tab-emoji")}
@@ -84,7 +84,7 @@ function TabStickerHeader(): JSX.Element {
         <TabHeader
             id="sticker-hdr"
             mode="sticker"
-            onClick={useStickerHeader()}
+            onClick={useStickerOption()}
             icon="bi-car-front"
         >
             {t("tab-sticker")}
@@ -99,7 +99,7 @@ function TabGifHeader(): JSX.Element {
         <TabHeader
             id="gif-hdr"
             mode="gif"
-            onClick={useGifHeader()}
+            onClick={useGifOption()}
             icon="bi-filetype-gif"
         >
             {t("tab-gif")}

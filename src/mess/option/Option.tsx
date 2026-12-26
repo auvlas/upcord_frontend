@@ -3,8 +3,8 @@ import {
 } from "react-i18next"
 
 import {
-    ActiveHeaderProvider,
-} from "#option/ActiveHeaderContext.tsx"
+    ActiveOptionProvider,
+} from "#option/ActiveOptionContext.tsx"
 
 import {
     TabMemberHeader,
@@ -27,12 +27,12 @@ function OptionPanel() {
             <div
                 className="header"
             >
-                <ActiveHeaderProvider>
+                <ActiveOptionProvider>
                     <TabMemberHeader />
                     <TabEmojiHeader />
                     <TabStickerHeader />
                     <TabGifHeader />
-                </ActiveHeaderProvider>
+                </ActiveOptionProvider>
             </div>
         </div>
     )

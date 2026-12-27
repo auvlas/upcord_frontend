@@ -13,6 +13,7 @@ function SettingBase(): JSX.Element {
     return (
         <button
             id="setting-btn"
+            className="header-btn"
         >
             <i
                 className="bi bi-gear icon"
@@ -27,8 +28,12 @@ function Profile(): JSX.Element {
 
     return (
         <button
-            id="profile-btn">
-            <i className="bi bi-person-gear icon"/>
+            id="profile-btn"
+            className="header-btn"
+        >
+            <i
+                className="bi bi-person-gear icon"
+            />
             {t("your-profile")}
         </button>
     )
@@ -38,6 +43,7 @@ function Setting(): JSX.Element {
     return (
         <div
             id="setting-hdr"
+            className="header"
         >
             <SettingBase />
             <Profile />

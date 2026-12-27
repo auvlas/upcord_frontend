@@ -7,9 +7,10 @@ function DirectMessage() {
     return (
         <button
             id="direct-message-btn"
+            className="header-btn"
         >
             <img
-                id="direct-message-img"
+                id="logo-img"
                 src="/favicon.svg"
             />
             {t("direct-message")}

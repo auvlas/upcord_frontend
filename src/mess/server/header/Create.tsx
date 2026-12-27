@@ -19,6 +19,7 @@ function Base({
     return (
         <button
             id={id}
+            className="header-btn"
         >
             <i
                 className={`bi icon ${icon}`}
@@ -28,8 +29,34 @@ function Base({
     )
 }
 
+function Create(): JSX.Element {
+    const { t } = useTranslation("server")
+
+    return (
+        <Base
+            id="create-btn"
+            icon="bi-person-gear"
+        >
+            {t("create")}
+        </Base>
+    )
+}
+
+function CreateDm(): JSX.Element {
+    const { t } = useTranslation("server")
+
+    return (
+        <Base
+            id="create-dm-btn"
+            icon="bi-person-gear"
+        >
+            {t("create-dm")}
+        </Base>
+    )
+}
+
 function CreateChat(): JSX.Element {
-    const { t, i18n } = useTranslation("server")
+    const { t } = useTranslation("server")
 
     return (
         <Base
@@ -42,7 +69,7 @@ function CreateChat(): JSX.Element {
 }
 
 function CreatePublic(): JSX.Element {
-    const { t, i18n } = useTranslation("server")
+    const { t } = useTranslation("server")
 
     return (
         <Base
@@ -55,7 +82,7 @@ function CreatePublic(): JSX.Element {
 }
 
 function CreateCategory(): JSX.Element {
-    const { t, i18n } = useTranslation("server")
+    const { t } = useTranslation("server")
 
     return (
         <Base
@@ -68,7 +95,7 @@ function CreateCategory(): JSX.Element {
 }
 
 function CreateServer(): JSX.Element {
-    const { t, i18n } = useTranslation("server")
+    const { t } = useTranslation("server")
 
     return (
         <Base
@@ -80,11 +107,14 @@ function CreateServer(): JSX.Element {
     )
 }
 
-function Create(): JSX.Element {
+function CreatePanel(): JSX.Element {
     return (
         <div
             id="create-hdr"
+            className="header"
         >
+            <Create />
+            <CreateDm />
             <CreateChat />
             <CreatePublic />
             <CreateCategory />
@@ -94,11 +124,13 @@ function Create(): JSX.Element {
 }
 
 export {
+    Create,
+    CreateDm,
     CreateChat,
     CreatePublic,
     CreateCategory,
     CreateServer,
-    Create,
+    CreatePanel,
 }
 
-export default Create
+export default CreatePanel

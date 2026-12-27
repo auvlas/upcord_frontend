@@ -2,9 +2,8 @@ import {
     useTranslation
 } from "react-i18next"
 
-import DirectMessage from "#server/DirectMessage"
-import Servers from "#server/Array"
-import Profile from "#server/Profile"
+import Header from "#server-hdr"
+import ServerList from "#server/ServerList"
 
 import "#server/style.css"
 
@@ -17,8 +16,8 @@ function Server() {
             id="server"
             className="panel"
         >
-            <DirectMessage />
-            <Servers />
+            <Header />
+            <ServerList />
 
             <button
                 id="mute-mic"
@@ -35,17 +34,6 @@ function Server() {
                     className="bi bi-volume-mute icon"
                 />
             </button>
-
-            <button
-                id="setting-btn"
-            >
-                <i
-                    className="bi bi-gear icon"
-                />
-                {t("settings")}
-            </button>
-
-            <Profile/>
         </div>
     )
 }

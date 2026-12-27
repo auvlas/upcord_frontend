@@ -52,6 +52,8 @@
         "#sender": "./src/mess/sender/Sender.tsx",
         "#server/*": "./src/mess/server/*",
         "#server": "./src/mess/server/Server.tsx",
+        "#server-hdr/*": "./src/mess/server/header/*",
+        "#server-hdr": "./src/mess/server/header/Header.tsx",
         "#sign/*": "./src/auth/sign/*",
         "#sign": "./src/auth/sign/Sign.tsx",
         "#signup/*": "./src/auth/sign/up/*",

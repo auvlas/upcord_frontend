@@ -17,7 +17,6 @@ import App from "#src/App"
 import i18n from "#src/i18n"
 
 import "bootstrap-icons/font/bootstrap-icons.css"
-import "#src/main.css"
 
 
 Cookies.remove("jwt_token")

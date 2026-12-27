@@ -3,4 +3,6 @@ html, body, div#root {
     padding: 0px;
     width: 100dvw;
     height: 100dvh;
+    color: white;
+    background-color: black;
 }

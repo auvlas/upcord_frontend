@@ -1,0 +1,68 @@
+#mess #server *:is(
+    #server-hdr,
+    #setting-hdr,
+    #create-hdr,
+) {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+#mess #server #direct-message-img {
+    width: 100%;
+    padding: 4px;
+    box-sizing: border-box;
+    border-radius: 4px;
+    text-align: center;
+}
+
+#mess #server *:is(
+    #direct-message-btn,
+    #setting-btn,
+    #profile-btn,
+    #create-chat-btn,
+    #create-public-btn,
+    #create-category-btn,
+    #create-server-btn,
+) {
+    height: 42px;
+    font-size: 20px;
+    display: grid;
+    grid-template-columns: 52px auto;
+    white-space: nowrap;
+    position: relative;
+    background-color: transparent;
+    transition: background-color 0.6s ease-out;
+    border-radius: 8px;
+    border: none;
+    padding: 0px;
+    align-items: center;
+    justify-content: start;
+    color: #ddbbff;
+    width: 100%;
+    gap: 4px;
+}
+
+#mess #server *:is(
+    #setting-btn,
+    #profile-btn,
+    #create-chat-btn,
+    #create-public-btn,
+    #create-category-btn,
+    #create-server-btn,
+) .icon {
+    font-size: 34px;
+}
+
+#mess #server *:is(
+    #direct-message-btn,
+    #setting-btn,
+    #profile-btn,
+    #create-chat-btn,
+    #create-public-btn,
+    #create-category-btn,
+    #create-server-btn,
+):is(:focus, :hover) {
+    outline: none;
+    background-color: #ddbbff40;
+}

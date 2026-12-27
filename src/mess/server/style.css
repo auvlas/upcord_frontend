@@ -20,14 +20,6 @@
     border-radius: 12px;
 }
 
-#mess #server #direct-message-img {
-    width: 100%;
-    padding: 4px;
-    box-sizing: border-box;
-    border-radius: 4px;
-    text-align: center;
-}
-
 #mess #server .icon {
     width: 100%;
     padding: 4px;
@@ -37,27 +29,8 @@
     line-height: 1;
 }
 
-#mess #server #server-array {
+#mess #server #server-list {
     flex: 1;
-}
-
-#mess #server *:is(
-    #setting-btn,
-    #profile-btn,
-    #direct-message
-) {
-    height: 42px;
-    font-size: 20px;
-    display: grid;
-    grid-template-columns: 52px auto;
-    white-space: nowrap;
-}
-
-#mess #server *:is(
-    #setting-btn,
-    #profile-btn
-) .icon {
-    font-size: 34px;
 }
 
 #mess #server *:is(
@@ -73,9 +46,6 @@
 #mess #server *:is(
     #mute-mic,
     #mute-volume,
-    #setting-btn,
-    #direct-message,
-    #profile-btn,
 ):is(:focus, :hover) {
     outline: none;
     background-color: #ddbbff40;
@@ -84,9 +54,6 @@
 #mess #server *:is(
     #mute-mic,
     #mute-volume,
-    #setting-btn,
-    #direct-message,
-    #profile-btn,
 ) {
     position: relative;
     background-color: transparent;
@@ -130,10 +97,6 @@
         :hover, :focus-within
     ) {
         min-width: 360px;
-    }
-
-    #mess #server {
-        width: clamp(60px, 60px + (100dvw - 1400px) * (200 / 200), 260px);
     }
 }
 

@@ -6,7 +6,7 @@ function DirectMessage() {
 
     return (
         <button
-            id="direct-message"
+            id="direct-message-btn"
         >
             <img
                 id="direct-message-img"

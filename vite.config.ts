@@ -9,6 +9,9 @@ export default defineConfig({
         host: true,
         https: true
     },
+    build: {
+        sourcemap: true,
+    },
     preview: {
         port: 443,
         strictPort: true,

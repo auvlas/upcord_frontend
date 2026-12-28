@@ -1,11 +1,38 @@
 #mess #server .header {
     display: flex;
     flex-direction: column;
+    height: 42px;
+}
+
+#mess #server .header .header {
+    height: 0px;
+}
+
+#mess #server .header:is(
+    :hover, :focus-within
+) .header:is(
+    :hover, :focus-within
+),
+#mess #server .header:is(
+    :hover, :focus-within
+) {
+    height: auto;
+    visibility: visible;
     gap: 4px;
 }
 
+#mess #server .header:is(
+    :hover, :focus-within
+) .header {
+    height: 42px;
+    visibility: visible;
+}
+
 #mess #server .header #logo-img {
-    width: 100%;
+    display: flex;
+    position: absolute;
+    left: 0px;
+    width: 52px;
     padding: 4px;
     box-sizing: border-box;
     border-radius: 4px;
@@ -13,19 +40,21 @@
 }
 
 #mess #server .header .header-btn {
-    display: grid;
-    height: 42px;
-    font-size: 20px;
-    grid-template-columns: 52px auto;
-    white-space: nowrap;
+    display: flex;
+    flex-direction: row;
     position: relative;
+    visibility: hidden;
+    height: 0px;
+    font-size: 0;
+    white-space: nowrap;
     background-color: transparent;
     transition: background-color 0.6s ease-out;
+    box-sizing: border-box;
     border-radius: 8px;
     border: none;
     padding: 0px;
     align-items: center;
-    justify-content: start;
+    justify-content: center;
     color: #ddbbff;
     width: 100%;
     gap: 4px;
@@ -39,7 +68,10 @@
 }
 
 #mess #server .header .header-btn .icon {
+    position: absolute;
     font-size: 30px;
+    width: 52px;
+    left: 0px;
 }
 
 #mess #server .header .header-btn:is(
@@ -66,6 +98,32 @@
 
 #mess #server .header:is(
     :hover, :focus-within
-) .header-btn .label {
+) .header-btn {
+    font-size: 20px;
+    padding-left: 52px;
+}
 
+#mess #server .header .header:is(
+    :hover, :focus-within
+) .header-btn,
+#mess #server .header:is(
+    :hover, :focus-within
+) .header .header-btn:first-child,
+#mess #server .header #direct-message-btn {
+    height: 42px;
+    visibility: visible;
+}
+
+#mess #server:is(
+    :hover, :focus-within
+) #direct-message-btn {
+    font-size: 20px;
+}
+
+#mess #server .header .header:is(
+    :hover, :focus-within
+) #create-btn {
+    display: none;
+    height: 0px;
+    visibility: hidden;
 }

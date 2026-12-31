@@ -1,129 +1,210 @@
-#mess #server .header {
-    display: flex;
-    flex-direction: column;
-    height: 42px;
-}
+#mess #server {
+    --header-color: #ddbbff;
+    --header-height-collapsed: 42px;
+    --header-width-collapsed: 52px;
+    --header-width-expanded: 260px;
+    --header-width-expanded2: 360px;
+    --header-gap: 4px;
 
-#mess #server .header .header {
-    height: 0px;
-}
+    &:is(:hover, :focus-within) {
+        .header {
 
-#mess #server .header:is(
-    :hover, :focus-within
-) .header:is(
-    :hover, :focus-within
-),
-#mess #server .header:is(
-    :hover, :focus-within
-) {
-    height: auto;
-    visibility: visible;
-    gap: 4px;
-}
+            &:is(
+                :hover, :focus-within
+            ) {
+                gap: var(--header-gap);
+            }
 
-#mess #server .header:is(
-    :hover, :focus-within
-) .header {
-    height: 42px;
-    visibility: visible;
-}
+            .header .header-btn:first-child {
+                height: var(--header-height-collapsed);
+                visibility: visible;
+                color: var(--header-color);
+                padding-left: var(--header-width-collapsed);
 
-#mess #server .header #logo-img {
-    display: flex;
-    position: absolute;
-    left: 0px;
-    width: 52px;
-    padding: 4px;
-    box-sizing: border-box;
-    border-radius: 4px;
-    text-align: center;
-}
+                transition:
+                    color 0.4s ease-out 0.8s,
+                    padding-left 0.8s steps(1, end),
+                    visibility 1.2s allow-discrete,
+                    background-color 0.6s ease-out;
+            }
 
-#mess #server .header .header-btn {
-    display: flex;
-    flex-direction: row;
-    position: relative;
-    visibility: hidden;
-    height: 0px;
-    font-size: 0;
-    white-space: nowrap;
-    background-color: transparent;
-    transition: background-color 0.6s ease-out;
-    box-sizing: border-box;
-    border-radius: 8px;
-    border: none;
-    padding: 0px;
-    align-items: center;
-    justify-content: center;
-    color: #ddbbff;
-    width: 100%;
-    gap: 4px;
-}
+            #direct-message-btn {
+                height: var(--header-height-collapsed);
+                visibility: visible;
+                color: var(--header-color);
+                padding-left: var(--header-width-collapsed);
 
-#mess #server .header .header-btn:is(
-    :focus, :hover
-) {
-    outline: none;
-    background-color: #ddbbff40;
-}
+                transition:
+                    color 0.4s ease-out 0.8s,
+                    padding-left 0.8s steps(1, end),
+                    visibility 1.2s allow-discrete,
+                    background-color 0.6s ease-out;
+            }
+        }
+    }
 
-#mess #server .header .header-btn .icon {
-    position: absolute;
-    font-size: 30px;
-    width: 52px;
-    left: 0px;
-}
+    .header {
+        display: flex;
+        flex-direction: column;
+        height: var(--header-height-collapsed);
+        position: relative;
+        gap: 0;
 
-#mess #server .header .header-btn:is(
-    #profile-btn, #create-dm-btn
-) {
-    --index: 1;
-}
+        transition:
+            gap 0.8s ease,
+            visibility 0.8s allow-discrete,
+            height 0.8s ease;
 
-#mess #server .header .header-btn#create-chat-btn {
-    --index: 2;
-}
+        &:is(:hover, :focus-within) {
+            height: calc(var(--header-height-collapsed) * 3 + var(--header-gap) * 2);
+            gap: var(--header-gap);
 
-#mess #server .header .header-btn#create-public-btn {
-    --index: 3;
-}
+            &:has(#setting-hdr:is(:hover, :focus-within)) {
+                height: calc(var(--header-height-collapsed) * 4 + var(--header-gap) * 3);
+            }
 
-#mess #server .header .header-btn#create-category-btn {
-    --index: 4;
-}
+            &:has(#create-hdr:is(:hover, :focus-within)) {
+                height: calc(var(--header-height-collapsed) * 7 + var(--header-gap) * 6);
+            }
 
-#mess #server .header .header-btn#create-server-btn {
-    --index: 5;
-}
+            &:has(
+                #setting-hdr:is(:hover, :focus-within)
+            ):has(
+                #create-hdr:is(:hover, :focus-within)
+            ) {
+                height: calc(var(--header-height-collapsed) * 8 + var(--header-gap) * 7);
+            }
 
-#mess #server .header:is(
-    :hover, :focus-within
-) .header-btn {
-    font-size: 20px;
-    padding-left: 52px;
-}
+            .header {
+                height: var(--header-height-collapsed);
+                visibility: visible;
+                overflow: visible;
+                background-color: #FFFFFF08;
+                border-radius: calc(var(--header-gap) * 2);
 
-#mess #server .header .header:is(
-    :hover, :focus-within
-) .header-btn,
-#mess #server .header:is(
-    :hover, :focus-within
-) .header .header-btn:first-child,
-#mess #server .header #direct-message-btn {
-    height: 42px;
-    visibility: visible;
-}
+                &:is(:hover, :focus-within) {
+                    &:is(#setting-hdr) {
+                        height: calc(var(--header-height-collapsed) * 2 + var(--header-gap));
+                    }
 
-#mess #server:is(
-    :hover, :focus-within
-) #direct-message-btn {
-    font-size: 20px;
-}
+                    &:is(#create-hdr) {
+                        height: calc(var(--header-height-collapsed) * 5 + var(--header-gap) * 4);
+                    }
 
-#mess #server .header .header:is(
-    :hover, :focus-within
-) #create-btn {
-    display: none;
-    height: 0px;
-    visibility: hidden;
+                    .header-btn {
+                        height: var(--header-height-collapsed);
+                        visibility: visible;
+                        color: var(--header-color);
+                        padding-left: var(--header-width-collapsed);
+                    }
+                }
+
+                .header-btn {
+                    height: 0;
+                    visibility: hidden;
+                    color: transparent;
+
+                    &:first-child {
+                        height: var(--header-height-collapsed);
+                        visibility: visible;
+                        color: var(--header-color);
+                        padding-left: var(--header-width-collapsed);
+                    }
+                }
+            }
+
+            .header-btn {
+                height: var(--header-height-collapsed);
+                visibility: visible;
+                color: var(--header-color);
+                padding-left: var(--header-width-collapsed);
+            }
+
+            .header:is(:hover, :focus-within) #create-btn {
+                height: 0;
+                padding: 0;
+                margin: 0;
+                visibility: hidden;
+                color: transparent;
+                overflow: hidden;
+                pointer-events: none;
+            }
+        }
+
+        .header {
+            height: 0;
+            visibility: hidden;
+            overflow: hidden;
+            background-color: transparent;
+            border-radius: var(--header-gap);
+        }
+
+        #logo-img {
+            display: flex;
+            position: absolute;
+            left: 0;
+            width: var(--header-width-collapsed);
+            padding: var(--header-gap);
+            box-sizing: border-box;
+            border-radius: var(--header-gap);
+        }
+
+        .header-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            width: 100%;
+            height: 0;
+            padding: 0;
+            gap: var(--header-gap);
+        
+            font-size: 20px;
+            visibility: hidden;
+            white-space: nowrap;
+            color: transparent;
+            background-color: transparent;
+            border: none;
+            border-radius: calc(var(--header-gap) * 2);
+            box-sizing: border-box;
+
+            transition:
+                height 0.8s ease 0.4s,
+                color 0.4s ease-out,
+                visibility 1.2s allow-discrete,
+                padding-left 1.6s steps(1, end),
+                background-color 0.6s ease-out;
+
+            &:is(:hover, :focus-within) {
+                outline: none;
+                background-color: #ddbbff40;
+                height: var(--header-height-collapsed);
+                visibility: visible;
+                color: var(--header-color);
+                padding-left: var(--header-width-collapsed);
+            }
+
+            .icon {
+                position: absolute;
+                left: 0;
+                width: var(--header-width-collapsed);
+                font-size: 30px;
+            }
+        }
+
+        #direct-message-btn {
+            height: var(--header-height-collapsed);
+            visibility: visible;
+
+            transition:
+                color 0.4s ease-out,
+                padding-left 0.4s steps(1, end),
+                background-color 0.8s ease-out;
+
+            @media (min-width: 1400px) {
+                color: var(--header-color);
+                padding-left: var(--header-width-collapsed);
+            }
+        }
+    }
 }

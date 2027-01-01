@@ -1,13 +1,24 @@
+import {
+    useMemberOption,
+    useEmojiOption,
+    useStickerOption,
+    useGifOption,
+} from "#option/ActiveOptionContext"
+
+
 function Button({
     id,
     icon,
+    onClick,
 }: {
     id: string
     icon: string
+    onClick: string
 }): JSX.Element {
     return (
         <button
             id={id}
+            onClick={onClick}
         >
             <i
                 className={`bi icon ${icon}`}
@@ -88,29 +99,50 @@ function AddMdFileButton(): JSX.Element {
     )
 }
 
+function SelectMemberButton(): JSX.Element {
+    const action = useMemberOption()
+
+    return (
+        <Button
+            id="emoji"
+            icon="bi-people"
+            onClick={action}
+        />
+    )
+}
+
 function SelectEmojiButton(): JSX.Element {
+    const action = useEmojiOption()
+
     return (
         <Button
             id="emoji"
             icon="bi-emoji-smile"
+            onClick={action}
         />
     )
 }
 
 function SelectStickerButton(): JSX.Element {
+    const action = useStickerOption()
+
     return (
         <Button
             id="sticker"
             icon="bi-car-front"
+            onClick={action}
         />
     )
 }
 
 function SelectGifButton(): JSX.Element {
+    const action = useGifOption()
+
     return (
         <Button
             id="gif"
             icon="bi-filetype-gif"
+            onClick={action}
         />
     )
 }
@@ -134,6 +166,7 @@ export {
     AddTableButton,
     AddCodeButton,
     AddMdFileButton,
+    SelectMemberButton,
     SelectEmojiButton,
     SelectStickerButton,
     SelectGifButton,
@@ -149,6 +182,7 @@ export default {
     AddTableButton,
     AddCodeButton,
     AddMdFileButton,
+    SelectMemberButton,
     SelectEmojiButton,
     SelectStickerButton,
     SelectGifButton,

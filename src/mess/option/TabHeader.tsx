@@ -49,12 +49,13 @@ function TabHeader({
 
 function TabMemberHeader(): JSX.Element {
     const { t, i18n } = useTranslation("option")
+    const action = useMemberOption()
 
     return (
         <TabHeader
             id="member-hdr"
             mode="member"
-            onClick={useMemberOption()}
+            onClick={action}
             icon="bi-people"
         >
             {t("tab-member")}
@@ -64,12 +65,13 @@ function TabMemberHeader(): JSX.Element {
 
 function TabEmojiHeader(): JSX.Element {
     const { t, i18n } = useTranslation("option")
+    const action = useEmojiOption()
 
     return (
         <TabHeader
             id="emoji-hdr"
             mode="emoji"
-            onClick={useEmojiOption()}
+            onClick={action}
             icon="bi-emoji-smile"
         >
             {t("tab-emoji")}
@@ -79,12 +81,13 @@ function TabEmojiHeader(): JSX.Element {
 
 function TabStickerHeader(): JSX.Element {
     const { t, i18n } = useTranslation("option")
+    const action = useStickerOption()
 
     return (
         <TabHeader
             id="sticker-hdr"
             mode="sticker"
-            onClick={useStickerOption()}
+            onClick={action}
             icon="bi-car-front"
         >
             {t("tab-sticker")}
@@ -94,12 +97,13 @@ function TabStickerHeader(): JSX.Element {
 
 function TabGifHeader(): JSX.Element {
     const { t, i18n } = useTranslation("option")
+    const action = useGifOption()
 
     return (
         <TabHeader
             id="gif-hdr"
             mode="gif"
-            onClick={useGifOption()}
+            onClick={action}
             icon="bi-filetype-gif"
         >
             {t("tab-gif")}

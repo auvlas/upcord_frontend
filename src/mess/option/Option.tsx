@@ -27,12 +27,10 @@ function OptionPanel() {
             <div
                 className="header"
             >
-                <ActiveOptionProvider>
-                    <TabMemberHeader />
-                    <TabEmojiHeader />
-                    <TabStickerHeader />
-                    <TabGifHeader />
-                </ActiveOptionProvider>
+                <TabMemberHeader />
+                <TabEmojiHeader />
+                <TabStickerHeader />
+                <TabGifHeader />
             </div>
         </div>
     )

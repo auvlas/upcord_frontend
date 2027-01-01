@@ -1,4 +1,5 @@
 import {
+    SelectMemberButton,
     SelectEmojiButton,
     SelectStickerButton,
     SelectGifButton,
@@ -11,6 +12,7 @@ function ActionMessage(): JSX.Element {
         <div
             id="action-message"
         >
+            <SelectMemberButton />
             <SelectEmojiButton />
             <SelectStickerButton />
             <SelectGifButton />

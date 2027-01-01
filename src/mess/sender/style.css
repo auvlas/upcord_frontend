@@ -67,9 +67,17 @@
     align-items: center;
     justify-content: center;
     border: none;
+    border-radius: 6px;
     padding: 0px;
     background-color: transparent;
     color: #ddbbff;
+
+    transition:
+        background-color 0.6s ease-out;
+
+    &:is(:hover, :focus-within) {
+        background-color: #ddbbff40;
+    }
 }
 
 #mess #sender *:is(
@@ -79,6 +87,7 @@
     flex-direction: row;
     position: absolute;
     bottom: 8px;
+    gap: 4px;
 }
 
 #mess #sender #add-file {

@@ -1,6 +1,10 @@
 import {
-    useEffect
+    useEffect,
 } from "react"
+
+import {
+    ActiveOptionProvider,
+} from "#option/ActiveOptionContext"
 
 import Server from "#server"
 import Chat from "#chat"
@@ -16,11 +20,13 @@ function Messenger() {
         <div
             id="mess"
         >
-            <Server />
-            <Chat />
-            <Message />
-            <Option />
-            <Sender />
+            <ActiveOptionProvider>
+                <Server />
+                <Chat />
+                <Message />
+                <Option />
+                <Sender />
+            </ActiveOptionProvider>
         </div>
     )
 }

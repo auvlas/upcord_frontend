@@ -123,7 +123,9 @@
     color: #f8eb38;
 }
 
-#auth i.icon {
+#auth *:is(
+    #signin-auth, #signup-auth
+) i.icon {
     position: absolute;
     color: white;
     left: 12px;
